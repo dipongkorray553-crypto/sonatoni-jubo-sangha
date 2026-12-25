@@ -11,12 +11,10 @@ class HomeViewModel : ViewModel() {
     val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()
 
     fun toggleLanguage() {
-        _uiState.update { state ->
-            state.copy(language = if (state.language == AppLanguage.BN) AppLanguage.EN else AppLanguage.BN)
-        }
+        _uiState.update { s -> s.copy(language = if (s.language == AppLanguage.BN) AppLanguage.EN else AppLanguage.BN) }
     }
 
     fun toggleTheme() {
-        _uiState.update { state -> state.copy(darkTheme = !state.darkTheme) }
+        _uiState.update { s -> s.copy(darkTheme = !s.darkTheme) }
     }
 }

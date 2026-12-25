@@ -8,7 +8,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.sonatoni.jubosangha.core.designsystem.SonatoniJuboSanghaTheme
-import com.sonatoni.jubosangha.core.navigation.SonatoniNavHost
+import com.sonatoni.jubosangha.core.navigation.AppRoot
 import com.sonatoni.jubosangha.feature.home.HomeViewModel
 
 class MainActivity : ComponentActivity() {
@@ -16,10 +16,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val homeViewModel: HomeViewModel = viewModel()
-            val uiState by homeViewModel.uiState.collectAsState()
-            SonatoniJuboSanghaTheme(darkTheme = uiState.darkTheme) {
-                SonatoniNavHost(homeViewModel = homeViewModel)
+            val vm: HomeViewModel = viewModel()
+            val state by vm.uiState.collectAsState()
+            SonatoniJuboSanghaTheme(darkTheme = state.darkTheme) {
+                AppRoot(homeViewModel = vm)
             }
         }
     }

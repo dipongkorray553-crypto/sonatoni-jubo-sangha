@@ -36,15 +36,13 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `default modules contain expected core areas`() {
-        val modules = defaultModules()
-        val ids = modules.map { it.id }
-        assertTrue(ids.contains("members"))
-        assertTrue(ids.contains("notices"))
-        assertTrue(ids.contains("events"))
-        assertTrue(ids.contains("finance"))
-        assertTrue(ids.contains("meetings"))
-        assertTrue(ids.contains("gallery"))
-        assertEquals(6, modules.size)
+    fun `dashboard preview metrics are exposed in state`() {
+        val state = HomeViewModel().uiState.value
+        assertTrue(state.totalMembers > 0)
+        assertTrue(state.activeMembers > 0)
+        assertTrue(state.pendingApplications >= 0)
+        assertTrue(state.totalDonations >= 0)
+        assertTrue(state.monthlyIncome >= 0)
+        assertTrue(state.monthlyExpense >= 0)
     }
 }

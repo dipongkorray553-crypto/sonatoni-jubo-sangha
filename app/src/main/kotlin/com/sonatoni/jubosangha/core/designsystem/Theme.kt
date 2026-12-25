@@ -28,7 +28,8 @@ private val LightColors = lightColorScheme(
     onSurface = Charcoal,
     surfaceVariant = IvoryDark,
     onSurfaceVariant = MutedText,
-    outline = Color(0xFFD8C9B8)
+    outline = CardStrokeLight,
+    error = DangerRed
 )
 
 private val DarkColors = darkColorScheme(
@@ -44,17 +45,17 @@ private val DarkColors = darkColorScheme(
     onTertiary = Charcoal,
     background = Charcoal,
     onBackground = OnSurfaceDark,
-    surface = SurfaceDark,
+    surface = DarkSurface,
     onSurface = OnSurfaceDark,
-    surfaceVariant = Color(0xFF3A3136),
+    surfaceVariant = SurfaceDark,
     onSurfaceVariant = MutedTextDark,
-    outline = Color(0xFF6A5D57)
+    outline = CardStrokeDark,
+    error = Color(0xFFE07A7A)
 )
 
 @Composable
 fun SonatoniJuboSanghaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+ but brand theme is default.
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -66,10 +67,5 @@ fun SonatoniJuboSanghaTheme(
         darkTheme -> DarkColors
         else -> LightColors
     }
-
-    MaterialTheme(
-        colorScheme = colorScheme,
-        typography = SonatoniTypography,
-        content = content
-    )
+    MaterialTheme(colorScheme = colorScheme, typography = SonatoniTypography, content = content)
 }
