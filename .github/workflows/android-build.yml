@@ -55,15 +55,11 @@ jobs:
       - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
         # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
         # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
-        # Try using gradle command directly, falling back to gradlew if needed.
+        # The gradlew script has known compatibility issues with GitHub Actions' /bin/sh (dash).
+        # Try bash explicitly, and use --no-daemon to avoid daemon-related issues.
         run: |
-          # Try gradle command first
-          ANDROID_ROOT=$ANDROID_HOME ./gradle/gradlew --version 2>&1 | head -3 || echo "gradlew not usable, trying gradle command"
-          # Try using gradle directly
-          gradle --version 2>&1 | head -3 || echo "gradle command not available either"
-          # Try with explicit JAVA_HOME
-          JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew --stop 2>/dev/null || true
-          JAVA_HOME=/usr/lib/jvm/java-21-openjdk bash ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
+          ./gradlew --stop 2>/dev/null || true
+          bash ./gradlew assembleDebug --full-stacktrace --no-daemon 2>&1 | tee /tmp/gradle_build.log
           BUILD_RESULT=${PIPESTATUS[0]}
           echo "BUILD_RESULT=$BUILD_RESULT" >> /tmp/build_status.txt
 
