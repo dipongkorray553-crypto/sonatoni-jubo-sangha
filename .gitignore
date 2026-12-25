@@ -11,7 +11,8 @@ local.properties
 
 # Generated files from maintainers
 .gradle/8.14.4/
-gradle-wrapper.jar
+# gradle-wrapper.jar should be committed for reproducible builds
+!gradle/wrapper/gradle-wrapper.jar
 
 # Android studio specific
 /.idea/

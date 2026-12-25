@@ -1,4 +1,4 @@
-name: 'Sonatoni Jubo Sangha Android Debug Build'
+name: Sonatoni Jubo Sangha Android Debug Build
 
 on:
   push:
@@ -9,93 +9,56 @@ on:
 
 jobs:
   build-debug-apk:
+    name: Build Debug APK
     runs-on: ubuntu-latest
 
-    env:
-      ANDROID_API_LEVEL: 35
-      ANDROID_BUILD_TOOLS_VERSION: '35.0.0'
-      # Use JDK 21 which works natively with AGP 9.x and AAPT2 on x86_64 Linux
-      JAVA_HOME: '/usr/lib/jvm/java-21-openjdk'
-      # Gradle properties
-      ORG_GRADLE_PROJECT_android_minSdk: '26'
-      ORG_GRADLE_PROJECT_android_targetSdk: '37'
-      ORG_GRADLE_PROJECT_compileSdk: '37'
-
     steps:
-      - name: 📥 Checkout repository
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
 
-      - name: 📦 Set up JDK 21
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: '21'
-          cache: 'gradle'
 
-      - name: 🔧 Accept Android licenses
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept Android SDK licenses
+        run: yes | sdkmanager --licenses || true
+
+      - name: Install required Android SDK packages
         run: |
-          # Accept all Android SDK licenses
-          yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses 2>/dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: 📋 Cache Gradle build output
-        uses: actions/cache@v4
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
         with:
-          path: |
-            ~/.gradle/caches
-            ~/.gradle/wrapper
-          key: "gradle-${{ runner.os }}-${{ hashFiles('gradle/**,gradlew') }}-${{ hashFiles('.github/workflows/android-build.yml') }}"
-          restore-keys: |
-            "gradle-${{ runner.os }}-"
+          gradle-version: '8.14.4'
 
-      - name: ⚙️ Grant execute permission for gradlew
-        run: chmod +x gradlew
+      - name: Make gradlew executable
+        run: chmod +x ./gradlew
 
-      - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
-        # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
-        # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
-        # The gradlew script has known compatibility issues with GitHub Actions' /bin/sh (dash).
-        # Try bash explicitly, and use --no-daemon to avoid daemon-related issues.
+      - name: Build debug APK
+        run: ./gradlew assembleDebug --stacktrace
+
+      - name: Verify APK
         run: |
-          ./gradlew --stop 2>/dev/null || true
-          bash ./gradlew assembleDebug --full-stacktrace --no-daemon 2>&1 | tee /tmp/gradle_build.log
-          BUILD_RESULT=${PIPESTATUS[0]}
-          echo "BUILD_RESULT=$BUILD_RESULT" >> /tmp/build_status.txt
-
-      - name: 📋 Check build result
-        run: |
-          if [ -f /tmp/build_status.txt ]; then
-            cat /tmp/build_status.txt
-            BUILD_RESULT=$(cat /tmp/build_status.txt | grep "BUILD_RESULT=" | cut -d= -f2)
-            echo "Build result: $BUILD_RESULT"
-            if [ "$BUILD_RESULT" != "0" ]; then
-              echo "=== BUILD FAILED ==="
-              # Show the last 300 lines of the build log
-              tail -300 /tmp/gradle_build.log
-              exit 1
-            fi
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          if [ ! -f "$APK_PATH" ]; then
+            echo "APK not found at $APK_PATH"
+            find app/build/outputs -type f -name "*.apk" || true
+            exit 1
           fi
+          echo "APK_PATH=$APK_PATH"
+          ls -lh "$APK_PATH"
+          sha256sum "$APK_PATH"
 
-      - name: 📤 Upload APK artifact
-        if: always()
+      - name: Upload debug APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: sonatoni-jubo-sangha-debug-apk
-          path: |
-            app/build/outputs/apk/debug/app-debug.apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
           retention-days: 30
-
-      - name: 📊 Build result notification
-        if: always()
-        run: |
-          if [ -f "app/build/outputs/apk/debug/app-debug.apk" ]; then
-            echo "✅ Debug APK built successfully"
-            ls -la app/build/outputs/apk/debug/app-debug.apk
-            sha256sum app/build/outputs/apk/debug/app-debug.apk
-          else
-            echo "❌ Debug APK build failed"
-            echo "=== Gradle build log ==="
-            cat /tmp/gradle_build.log
-            exit 1
-          fi
