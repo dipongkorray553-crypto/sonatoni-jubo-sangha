@@ -64,10 +64,10 @@ jobs:
       - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
         # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
         # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
-        # Use bash to run gradlew to avoid /bin/sh compatibility issues with dash.
+        # Use bash to run gradlew --no-daemon to avoid /bin/sh and daemon issues.
         run: |
-          ./gradlew --stop 2>/dev/null || true
-          bash ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
+          bash ./gradlew --stop 2>/dev/null || true
+          bash ./gradlew assembleDebug --full-stacktrace --no-daemon 2>&1 | tee /tmp/gradle_build.log
           BUILD_RESULT=${PIPESTATUS[0]}
           echo "BUILD_RESULT=$BUILD_RESULT" >> /tmp/build_status.txt
 
