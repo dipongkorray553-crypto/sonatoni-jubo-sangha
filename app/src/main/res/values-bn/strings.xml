@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">সোনাতনী যুব সংঘ</string>
+    <string name="home_title">সোনাতনী যুব সংঘ</string>
+    <string name="home_subtitle">ঐক্য • সেবা • সংস্কৃতি</string>
+    <string name="home_welcome">সংগঠনের অ্যাপের ভিত্তি প্রস্তুত। পরবর্তী ধাপে ফিচার মডিউলগুলো যোগ করা হবে।</string>
+    <string name="language_toggle">English</string>
+    <string name="theme_toggle">থিম</string>
+    <string name="about">পরিচিতি</string>
+    <string name="about_title">সোনাতনী যুব সংঘ সম্পর্কে</string>
+    <string name="about_body">সোনাতনী যুব সংঘ একটি কমিউনিটি সংগঠন অ্যাপের ভিত্তি। এই প্রথম ধাপে Kotlin, Jetpack Compose, Material 3, নেভিগেশন এবং দ্বিভাষিক রিসোর্স সাপোর্ট যাচাই করা হয়েছে।</string>
+    <string name="modules_title">সংগঠনের মডিউল</string>
+    <string name="status_foundation">ভিত্তি</string>
+    <string name="back">ফিরে যান</string>
+    <string name="dark_mode">ডার্ক</string>
+    <string name="light_mode">লাইট</string>
+</resources>

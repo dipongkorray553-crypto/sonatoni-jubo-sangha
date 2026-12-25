@@ -27,3 +27,7 @@ dependencyResolutionManagement {
 
 rootProject.name = "SonatoniJuboSangha"
 include(":app")
+include(":member-app")
+include(":admin-app")
+include(":core:designsystem")
+include(":core:common")
