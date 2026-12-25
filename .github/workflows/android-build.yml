@@ -28,11 +28,10 @@ jobs:
           fetch-depth: 0
 
       - name: 📦 Set up Android SDK and Gradle
-        uses: actions/setup-android@v3
+        uses: android/setup-android@v1
         with:
           api-level: 35
-          gradle: 8.4
-          rebuild-cache: true
+          gradle: '8.4'
 
       - name: 🔧 Accept Android licenses
         run: |
@@ -64,7 +63,7 @@ jobs:
       - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
         # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
         # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
-        # The actions/setup-android provides a fully compatible Gradle environment.
+        # The android/setup-android provides a fully compatible Gradle environment.
         run: |
           ./gradlew --stop 2>/dev/null || true
           ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
