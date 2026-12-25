@@ -27,18 +27,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: 📦 Set up Android SDK and Gradle
-        uses: android/setup-android@v1
+      - name: 📦 Set up JDK 21
+        uses: actions/setup-java@v4
         with:
-          api-level: 35
-          gradle: '8.4'
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
 
       - name: 🔧 Accept Android licenses
         run: |
           # Accept all Android SDK licenses
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses 2>/dev/null || true
 
-      - name: 📋 Cache Gradle wrapper
+      - name: 📋 Cache Gradle build output
         uses: actions/cache@v4
         with:
           path: |
@@ -51,22 +52,18 @@ jobs:
       - name: ⚙️ Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: 📱 Configure Android SDK
-        run: |
-          # Ensure required SDK components are available
-          mkdir -p $ANDROID_HOME/licenses
-          # Accept licenses if not already accepted
-          if [ ! -f "$ANDROID_HOME/. licenses/accepted" ]; then
-            yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --licenses 2>/dev/null || true
-          fi
-
       - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
         # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
         # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
-        # The android/setup-android provides a fully compatible Gradle environment.
+        # Try using gradle command directly, falling back to gradlew if needed.
         run: |
-          ./gradlew --stop 2>/dev/null || true
-          ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
+          # Try gradle command first
+          ANDROID_ROOT=$ANDROID_HOME ./gradle/gradlew --version 2>&1 | head -3 || echo "gradlew not usable, trying gradle command"
+          # Try using gradle directly
+          gradle --version 2>&1 | head -3 || echo "gradle command not available either"
+          # Try with explicit JAVA_HOME
+          JAVA_HOME=/usr/lib/jvm/java-21-openjdk ./gradlew --stop 2>/dev/null || true
+          JAVA_HOME=/usr/lib/jvm/java-21-openjdk bash ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
           BUILD_RESULT=${PIPESTATUS[0]}
           echo "BUILD_RESULT=$BUILD_RESULT" >> /tmp/build_status.txt
 
