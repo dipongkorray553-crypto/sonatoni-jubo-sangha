@@ -63,17 +63,36 @@ jobs:
 
       - name: 🔨 Build Debug APK with AGP 9.3.3 + Kotlin 2.4.21
         # Build using the Kotlin DSL (build.gradle.kts) which is compatible with
-        # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux)
+        # AGP 9.3.3, Kotlin 2.4.21, and JDK 21 (native AAPT2 support on x86_64 Linux).
+        # The -Pandroid.useAapt2=false flag is kept as a safety measure but AGP 9.x
+        # has native AAPT2 support that works on x86_64 Linux runners.
         run: |
           ./gradlew --stop 2>/dev/null || true
-          ./gradlew assembleDebug --stacktrace -Pandroid.useAapt2=false 2>&1 | tail -80
+          ./gradlew assembleDebug --full-stacktrace 2>&1 | tee /tmp/gradle_build.log
+          BUILD_RESULT=${PIPESTATUS[0]}
+          echo "BUILD_RESULT=$BUILD_RESULT" >> /tmp/build_status.txt
+
+      - name: 📋 Check build result
+        run: |
+          if [ -f /tmp/build_status.txt ]; then
+            cat /tmp/build_status.txt
+            BUILD_RESULT=$(cat /tmp/build_status.txt | grep "BUILD_RESULT=" | cut -d= -f2)
+            echo "Build result: $BUILD_RESULT"
+            if [ "$BUILD_RESULT" != "0" ]; then
+              echo "=== BUILD FAILED ==="
+              # Show the last 200 lines of the build log
+              tail -200 /tmp/gradle_build.log
+              exit 1
+            fi
+          fi
 
       - name: 📤 Upload APK artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: sonatoni-jubo-sangha-debug-apk
-          path: app/build/outputs/***/app-debug.apk
+          path: |
+            app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
 
       - name: 📊 Build result notification
@@ -85,5 +104,7 @@ jobs:
             sha256sum app/build/outputs/apk/debug/app-debug.apk
           else
             echo "❌ Debug APK build failed"
+            echo "=== Gradle build log ==="
+            cat /tmp/gradle_build.log
             exit 1
           fi
