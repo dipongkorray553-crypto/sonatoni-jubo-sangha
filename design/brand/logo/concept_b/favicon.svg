@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 1024 1024">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B85C27"/><stop offset="100%" stop-color="#591D2B"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2C96A"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs>
+<rect width="1024" height="1024" rx="220" fill="#F8F1E5"/>
+<g transform="translate(512,470)">
+<circle cx="0" cy="-110" r="150" fill="url(#g1)" opacity="0.95"/>
+<circle cx="-100" cy="70" r="150" fill="#591D2B" opacity="0.92"/>
+<circle cx="100" cy="70" r="150" fill="#B85C27" opacity="0.92"/>
+<circle cx="0" cy="10" r="66" fill="#F8F1E5" stroke="url(#g2)" stroke-width="8"/>
+<path d="M0 -22 L10 0 L36 4 L17 22 L22 48 L0 34 L-22 48 L-17 22 L-36 4 L-10 0 Z" fill="#D4AF37"/>
+</g>
+<text x="512" y="900" font-family="Noto Sans Bengali" font-size="110" font-weight="700" text-anchor="middle" fill="#591D2B">সোনাতনী</text>
+</svg>

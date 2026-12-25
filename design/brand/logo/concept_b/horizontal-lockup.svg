@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="500" viewBox="0 0 1600 500">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#B85C27"/><stop offset="100%" stop-color="#591D2B"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#E2C96A"/><stop offset="100%" stop-color="#D4AF37"/></linearGradient></defs>
+<rect width="1600" height="500" fill="none"/>
+<g transform="translate(260,250) scale(0.65) translate(-512,-360)">
+<circle cx="0" cy="-92" r="118" fill="url(#g1)" opacity="0.95" transform="translate(512,360)"/>
+<circle cx="-82" cy="52" r="118" fill="#591D2B" opacity="0.92" transform="translate(512,360)"/>
+<circle cx="82" cy="52" r="118" fill="#B85C27" opacity="0.92" transform="translate(512,360)"/>
+<circle cx="512" cy="364" r="52" fill="#F8F1E5" stroke="url(#g2)" stroke-width="6"/>
+<path d="M512 346 L520 364 L540 367 L525 381 L529 401 L512 390 L495 401 L499 381 L484 367 L504 364 Z" fill="#D4AF37"/>
+</g>
+<text x="560" y="205" font-family="Noto Sans Bengali" font-size="92" font-weight="700" fill="#591D2B">সোনাতনী যুব সংঘ</text>
+<text x="560" y="290" font-family="Manrope, Noto Sans Bengali" font-size="46" font-weight="700" letter-spacing="4" fill="#7C2638">SONATONI YOUTH ASSOCIATION</text>
+<rect x="560" y="325" width="420" height="5" rx="2" fill="url(#g2)"/>
+<text x="560" y="380" font-family="Manrope, Noto Sans Bengali" font-size="28" font-weight="500" letter-spacing="8" fill="#7A5A52">UNITY • SERVICE • CULTURE</text>
+</svg>
