@@ -14,7 +14,7 @@ class HomeViewModelTest {
         assertEquals(AppLanguage.BN, state.language)
         assertFalse(state.darkTheme)
         assertEquals("সোনাতনী যুব সংঘ", state.organizationNameBn)
-        assertEquals("Sonatoni Jubo Sangha", state.organizationNameEn)
+        assertEquals("Sonatoni Youth Association", state.organizationNameEn)
     }
 
     @Test

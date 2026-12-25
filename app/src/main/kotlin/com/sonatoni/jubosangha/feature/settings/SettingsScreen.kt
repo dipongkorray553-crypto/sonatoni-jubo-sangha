@@ -35,7 +35,7 @@ fun SettingsScreen(isBn: Boolean, darkTheme: Boolean, onBack: () -> Unit, onTogg
                 SectionTitle(if (isBn) "অ্যাপ তথ্য" else "App info")
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)) {
                     androidx.compose.foundation.layout.Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Text("Sonatoni Jubo Sangha / সোনাতনী যুব সংঘ", style = MaterialTheme.typography.titleMedium)
+                        Text("Sonatoni Youth Association / সোনাতনী যুব সংঘ", style = MaterialTheme.typography.titleMedium)
                         Text(if (isBn) "ভার্সন: 1.1.0-phase1 (UI উন্নয়ন চলমান)" else "Version: 1.1.0-phase1 (UI development in progress)", style = MaterialTheme.typography.bodyMedium)
                         Text(if (isBn) "প্যাকেজ: com.sonatoni.jubosangha" else "Package: com.sonatoni.jubosangha", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }

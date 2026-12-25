@@ -29,6 +29,9 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.foundation.Image
+import androidx.compose.ui.res.painterResource
+import com.sonatoni.jubosangha.R
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -140,9 +143,11 @@ fun HeroBanner(title: String, subtitle: String, badge: String) {
         Box(modifier = Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Maroon, Saffron.copy(alpha = 0.88f)))).padding(22.dp)) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(46.dp).clip(CircleShape).background(Gold), contentAlignment = Alignment.Center) {
-                        Text("স", color = Maroon, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
-                    }
+                    Image(
+                        painter = painterResource(R.drawable.sonatoni_brand_mark_light),
+                        contentDescription = "Sonatoni Youth Association emblem",
+                        modifier = Modifier.size(48.dp)
+                    )
                     Spacer(Modifier.width(12.dp))
                     Column {
                         Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)

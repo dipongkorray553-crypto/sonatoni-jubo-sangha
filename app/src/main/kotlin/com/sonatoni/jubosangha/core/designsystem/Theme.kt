@@ -47,8 +47,8 @@ private val DarkColors = darkColorScheme(
     onBackground = OnSurfaceDark,
     surface = DarkSurface,
     onSurface = OnSurfaceDark,
-    surfaceVariant = SurfaceDark,
-    onSurfaceVariant = MutedTextDark,
+    surfaceVariant = AdminElevatedSurface,
+    onSurfaceVariant = AdminMutedText,
     outline = CardStrokeDark,
     error = Color(0xFFE07A7A)
 )
@@ -68,4 +68,10 @@ fun SonatoniJuboSanghaTheme(
         else -> LightColors
     }
     MaterialTheme(colorScheme = colorScheme, typography = SonatoniTypography, content = content)
+}
+
+/** Dark premium companion identity for administrative surfaces; no separate Admin APK exists in this project. */
+@Composable
+fun SonatoniAdminTheme(content: @Composable () -> Unit) {
+    MaterialTheme(colorScheme = DarkColors, typography = SonatoniTypography, content = content)
 }

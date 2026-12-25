@@ -1,13 +1,13 @@
 <resources>
-    <string name="app_name">Sonatoni Jubo Sangha</string>
-    <string name="home_title">Sonatoni Jubo Sangha</string>
-    <string name="home_subtitle">Unity • Service • Culture</string>
+    <string name="app_name">Sonatoni Youth Association</string>
+    <string name="home_title">Sonatoni Youth Association</string>
+    <string name="home_subtitle">UNITY • SERVICE • CULTURE</string>
     <string name="home_welcome">Organization foundation is ready. Feature modules will be added phase by phase.</string>
     <string name="language_toggle">বাংলা</string>
     <string name="theme_toggle">Theme</string>
     <string name="about">About</string>
-    <string name="about_title">About Sonatoni Jubo Sangha</string>
-    <string name="about_body">Sonatoni Jubo Sangha is a community organization app foundation. This Phase 1 build verifies Kotlin, Jetpack Compose, Material 3, navigation, and bilingual resource support.</string>
+    <string name="about_title">About Sonatoni Youth Association</string>
+    <string name="about_body">Sonatoni Youth Association is a community organization app foundation. This Phase 1 build verifies Kotlin, Jetpack Compose, Material 3, navigation, and bilingual resource support.</string>
     <string name="modules_title">Organization Modules</string>
     <string name="status_foundation">Foundation</string>
     <string name="back">Back</string>

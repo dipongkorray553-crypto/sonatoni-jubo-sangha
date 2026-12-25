@@ -27,7 +27,7 @@ fun ReceiptScreen(isBn: Boolean, onBack: () -> Unit) {
             item {
                 Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface), modifier = Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(if (isBn) "সোনাতনী যুব সংঘ" else "Sonatoni Jubo Sangha", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                        Text(if (isBn) "সোনাতনী যুব সংঘ" else "Sonatoni Youth Association", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
                         Text(if (isBn) "ডিজিটাল রসিদ (প্রিভিউ)" else "Digital Receipt (Preview)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.primary)
                         Spacer(Modifier.height(4.dp))
                         Text(if (isBn) "রসিদ নং: RCP-2026-001" else "Receipt No: RCP-2026-001")
