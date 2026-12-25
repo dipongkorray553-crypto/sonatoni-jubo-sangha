@@ -1,8 +1,9 @@
 # Brand Android Integration Report
 
-**Status:** implementation in progress; build/device evidence will be appended after validation.
+**Status:** Android source/resource integration complete; CI build and tests passed; on-device appearance remains unverified.
 **Base branch:** `phase2/brand-identity-2-9` at `2a3e443c8a0e9b6c9e53622351b6d9db4f908235`.
 **Working branch:** `phase2/brand-implementation`.
+**CI:** https://github.com/dipongkorray553-crypto/sonatoni-jubo-sangha/actions/runs/51851851339
 
 ## Repository baseline inspected
 - Single `:app` module; application ID `com.sonatoni.jubosangha`.
