@@ -130,7 +130,7 @@ fun ActionChip(text: String, onClick: () -> Unit, selected: Boolean = false) {
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
         contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
     ) {
-        Text(text, modifier = Modifier.padding(horizontal = 14.dp, verticalAlignment = 8.dp), style = MaterialTheme.typography.labelLarge)
+        Text(text, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp), style = MaterialTheme.typography.labelLarge)
     }
 }
 

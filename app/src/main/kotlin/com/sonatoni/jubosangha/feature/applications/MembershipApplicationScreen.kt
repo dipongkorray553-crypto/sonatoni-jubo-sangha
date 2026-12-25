@@ -2,6 +2,7 @@ package com.sonatoni.jubosangha.feature.applications
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Button
@@ -28,9 +29,9 @@ fun MembershipApplicationScreen(isBn: Boolean, onBack: () -> Unit) {
     ScreenScaffold(title = if (isBn) "সদস্য আবেদন" else "Membership Application", onBack = onBack) {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             item { PreviewBadge(isBn); Spacer(Modifier.height(8.dp)); SectionTitle(if (isBn) "আবেদন ফর্ম" else "Application form", if (isBn) "প্রিভিউ ফর্ম — সাবমিশন লোকাল ভ্যালিডেশন দেখায়" else "Preview form — submission shows local validation") }
-            item { OutlinedTextField(name, { name = it }, label = { Text(if (isBn) "পূর্ণ নাম" else "Full name") }, modifier = androidx.compose.foundation.layout.fillMaxWidth()) }
-            item { OutlinedTextField(phone, { phone = it }, label = { Text(if (isBn) "মোবাইল নম্বর" else "Phone number") }, modifier = androidx.compose.foundation.layout.fillMaxWidth()) }
-            item { OutlinedTextField(area, { area = it }, label = { Text(if (isBn) "এলাকা" else "Area") }, modifier = androidx.compose.foundation.layout.fillMaxWidth()) }
+            item { OutlinedTextField(name, { name = it }, label = { Text(if (isBn) "পূর্ণ নাম" else "Full name") }, modifier = Modifier.fillMaxWidth()) }
+            item { OutlinedTextField(phone, { phone = it }, label = { Text(if (isBn) "মোবাইল নম্বর" else "Phone number") }, modifier = Modifier.fillMaxWidth()) }
+            item { OutlinedTextField(area, { area = it }, label = { Text(if (isBn) "এলাকা" else "Area") }, modifier = Modifier.fillMaxWidth()) }
             item {
                 Button(onClick = {
                     msg = when {
