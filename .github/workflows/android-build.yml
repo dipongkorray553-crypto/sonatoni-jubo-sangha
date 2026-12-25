@@ -7,6 +7,9 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-debug-apk:
     name: Build Debug APK
@@ -49,11 +52,40 @@ jobs:
           echo "APK_PATH=$APK_PATH"
           ls -lh "$APK_PATH"
           sha256sum "$APK_PATH"
+          # Verify package/applicationId from APK (best effort)
+          AAPT="$ANDROID_HOME/build-tools/35.0.0/aapt"
+          if [ -x "$AAPT" ]; then
+            "$AAPT" dump badging "$APK_PATH" | head -5 || true
+          fi
 
-      - name: Upload debug APK artifact
+      - name: Upload debug APK artifact (best effort)
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: sonatoni-jubo-sangha-debug-apk
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK to GitHub Release (downloadable)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          APK_PATH="app/build/outputs/apk/debug/app-debug.apk"
+          SHA=$(sha256sum "$APK_PATH" | awk '{print $1}')
+          SHORT_SHA=$(git rev-parse --short HEAD)
+          TAG="debug-${SHORT_SHA}"
+          TITLE="Debug APK ${SHORT_SHA}"
+          NOTES="Automated debug APK build.
+          - Commit: $(git rev-parse HEAD)
+          - Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}
+          - APK SHA-256: ${SHA}
+
+          This is a debug build artifact for verification, not a feature-complete release."
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$APK_PATH#sonatoni-jubo-sangha-debug-${SHORT_SHA}.apk" --clobber
+          else
+            gh release create "$TAG" "$APK_PATH#sonatoni-jubo-sangha-debug-${SHORT_SHA}.apk" --title "$TITLE" --notes "$NOTES" --prerelease
+          fi
+          gh release view "$TAG" --json url,assets --jq '.url, .assets[].name, .assets[].digest'
