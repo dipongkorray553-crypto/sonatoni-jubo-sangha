@@ -8,7 +8,7 @@ This identity consolidates the accessible visual references into one family rath
 - **Member expression:** warm ivory, royal burgundy, antique gold, terracotta accent.
 - **Admin companion expression:** obsidian-black/deep-burgundy surfaces, royal gold, warm ivory text. It shares the symbol but uses a distinct dark treatment.
 
-The two user-visible references available in this session were the dark admin emblem and the burgundy cultural emblem. Other named reference items did not arrive as separate local files; their stated descriptions informed the design, but were not independently inspected as images. Uploaded originals were not modified.
+The uploaded image contents were not available as readable files in the workspace/session: the message image attachments appeared as removed placeholders, and only the earlier source ZIP was present in the local upload directory. Therefore, this identity is based on the written design directions and reference names, not on a complete visual comparison of all seven original images. Re-attach the reference images if exact visual matching/revision against each source is required. No original upload was modified.
 
 ## Official text (exact)
 - Bengali: **সোনাতনী যুব সংঘ**

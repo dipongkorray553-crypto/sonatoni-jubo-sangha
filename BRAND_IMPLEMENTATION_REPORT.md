@@ -18,7 +18,7 @@ The new explicit direction authorized consolidating the visual references into a
 The earlier Phase 2.9 Concept A/B assets and commit are preserved. New files in `design/brand/official/` form the consolidated official family. No uploaded reference file was modified.
 
 ### Reference availability disclosure
-The message supplied two viewable inline brand-reference images and named seven design reference types. The local upload directory exposed only the earlier source ZIP, not individual files for all seven reference items. The two visible references and the supplied descriptions informed the identity; I cannot claim pixel-level review of reference files that were not available as files in the workspace.
+The request names seven visual reference types, but the image attachments were represented as removed placeholders in the session and no individual reference image files were found in the local upload directory (only the earlier source ZIP was present). Accordingly, this implementation uses the written design directions and reference names; it does **not** claim a full visual analysis of all original images. Re-attach the source images if exact reference-by-reference comparison or refinement is required.
 
 ## 2) Deliverables
 

@@ -28,4 +28,4 @@
 The repository remains a single app. Admin icon, splash, login-branding art, adaptive-icon XML, dark token system and `SonatoniAdminTheme` are prepared as assets/foundation only. No Admin APK, separate package, login/auth flow, or Admin business screen is created in this branding task.
 
 ## Source-reference availability
-The prompt included visual references, which informed the member burgundy/ivory emblem and dark admin treatment. In the local upload directory, only the earlier ZIP source archive was present; separate original image files for all seven named references were not available to inspect or alter. No uploaded source image was modified.
+The prompt lists seven reference images, but the image attachments were removed placeholders in the session and no separate reference images were available in the local upload directory (only the earlier source ZIP was present). This implementation follows the written design directions; it does not claim full visual analysis of every original image. No uploaded source image was modified.
