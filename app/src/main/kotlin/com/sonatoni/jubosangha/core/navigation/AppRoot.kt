@@ -103,7 +103,7 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                 )
             }
             composable(Routes.MEMBERS) { MembersScreen(isBn, onBack = { nav.popBackStack() }, onMember = { nav.navigate(Routes.memberDetails(it)) }, onApply = { nav.navigate(Routes.MEMBERSHIP_APPLICATION) }) }
-            composable(Routes.FINANCE) { FinanceScreen(isBn, onBack = { nav.popBackStack() }, onDonations = { nav.navigate(Routes.DONATIONS) }, onIncomeExpense = { nav.navigate(Routes.INCOME_EXPENSE) }, onReceipt = { nav.navigate(Routes.RECEIPT) }, onReports = { nav.navigate(Routes.REPORTS) }) }
+            composable(Routes.FINANCE) { FinanceScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.MORE) { MoreScreen(isBn, onOpen = { nav.navigate(it) }) }
             composable(Routes.PUBLIC_PROFILE) { PublicProfileScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.MEMBER_DETAILS, arguments = listOf(navArgument("id") { type = NavType.StringType })) { MemberDetailsScreen(isBn, it.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) }
@@ -111,7 +111,7 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             composable(Routes.APPLICATION_APPROVAL) { UnauthorizedAdminScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.COMMITTEE) { CommitteeScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.NOTICES) { NoticesScreen(isBn, onBack = { nav.popBackStack() }) }
-            composable(Routes.EVENTS) { EventsScreen(isBn, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.eventDetails(it)) }) }
+            composable(Routes.EVENTS) { EventsScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.EVENT_DETAILS, arguments = listOf(navArgument("id") { type = NavType.StringType })) { EventDetailsScreen(isBn, it.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) }
             composable(Routes.MEETINGS) { MeetingsScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.DONATIONS) { DonationsScreen(isBn, onBack = { nav.popBackStack() }) }
