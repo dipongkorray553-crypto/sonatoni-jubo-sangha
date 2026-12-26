@@ -1,0 +1,30 @@
+name: Feature Request
+description: Suggest an improvement for the Public + Member app
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or Opportunity
+      description: What user need or improvement does this address?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the proposed UI, navigation, or technical approach.
+    validations:
+      required: true
+  - type: checkboxes
+    id: alignment
+    attributes:
+      label: Project Alignment Checks
+      options:
+        - label: This belongs in the Public + Member App (not the separate Admin App).
+          required: false
+        - label: This does not rely on fake/demo data or simulated backend success states.
+          required: false
+        - label: Both Bengali and English text should be supported.
+          required: false

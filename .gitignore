@@ -1,6 +1,7 @@
 # Build outputs
 /build/
-/build/
+**/build/
+app/build/
 
 # Gradle caches
 /.gradle/
