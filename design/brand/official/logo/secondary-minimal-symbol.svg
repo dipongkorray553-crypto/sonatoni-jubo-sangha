@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 800 800">
+<defs><linearGradient id="gold" x1=".1" y1="0" x2=".9" y2="1"><stop stop-color="#F1D98A"/><stop offset="1" stop-color="#D4AF37"/></linearGradient></defs>
+<path d="M112 480 C112 282 235 132 400 92 C565 132 688 282 688 480" fill="none" stroke="url(#gold)" stroke-width="30" stroke-linecap="round"/>
+<circle cx="400" cy="282" r="58" fill="#F8F1E5"/>
+<circle cx="245" cy="328" r="48" fill="#D4AF37"/>
+<circle cx="555" cy="328" r="48" fill="#D4AF37"/>
+<path d="M304 468 C305 380 337 340 400 340 C463 340 495 380 496 468 Z" fill="#F8F1E5"/>
+<path d="M168 475 C169 402 194 373 245 373 C296 373 321 402 322 475 Z" fill="#D4AF37"/>
+<path d="M478 475 C479 402 504 373 555 373 C606 373 631 402 632 475 Z" fill="#D4AF37"/>
+<!-- shared open-book / lotus base -->
+<path d="M110 526 C230 470 325 496 400 552 C475 496 570 470 690 526 L664 636 C565 584 475 600 400 656 C325 600 235 584 136 636 Z" fill="none" stroke="url(#gold)" stroke-width="24" stroke-linejoin="round"/>
+<path d="M400 545 C362 501 369 466 400 432 C431 466 438 501 400 545 Z" fill="#B85C27" stroke="#F1D98A" stroke-width="11"/>
+<path d="M400 552 V650" stroke="#D4AF37" stroke-width="15" stroke-linecap="round"/>
+</svg>

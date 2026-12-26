@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs><linearGradient id="sg" x1="0" y1="0" x2="0.3" y2="1"><stop offset="0%" stop-color="#210D15"/><stop offset="100%" stop-color="#411B2A"/></linearGradient></defs>
+<rect width="1080" height="1920" fill="url(#sg)"/>
+<g transform="translate(540,720) scale(0.42) translate(-512,-512)">
+
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#B85C27"/>
+      <stop offset="100%" stop-color="#591D2B"/>
+    </linearGradient>
+    <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2C96A"/>
+      <stop offset="100%" stop-color="#D4AF37"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="none"/>
+  <!-- minimal symbol: three interlocking petals/circles = unity/youth/community -->
+  <g transform="translate(512,360)">
+    <circle cx="0" cy="-92" r="118" fill="url(#g1)" opacity="0.95"/>
+    <circle cx="-82" cy="52" r="118" fill="#591D2B" opacity="0.92"/>
+    <circle cx="82" cy="52" r="118" fill="#B85C27" opacity="0.92"/>
+    <!-- intersection highlight -->
+    <circle cx="0" cy="4" r="52" fill="#F8F1E5"/>
+    <circle cx="0" cy="4" r="52" fill="none" stroke="url(#g2)" stroke-width="6"/>
+    <path d="M0 -18 L8 0 L28 3 L13 17 L17 37 L0 26 L-17 37 L-13 17 L-28 3 L-8 0 Z" fill="#D4AF37"/>
+    <!-- subtle cultural arch line -->
+    <path d="M-70 138 C-40 108 -18 98 0 92 C18 98 40 108 70 138" fill="none" stroke="#D4AF37" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- wordmark -->
+  <text x="512" y="700" font-family="Noto Sans Bengali" font-size="84" font-weight="700" text-anchor="middle" fill="#591D2B">সোনাতনী যুব সংঘ</text>
+  <text x="512" y="770" font-family="Manrope, Noto Sans Bengali" font-size="40" font-weight="700" letter-spacing="5" text-anchor="middle" fill="#7C2638">SONATONI YOUTH ASSOCIATION</text>
+  <rect x="352" y="805" width="320" height="4" rx="2" fill="url(#g2)"/>
+  <text x="512" y="860" font-family="Manrope, Noto Sans Bengali" font-size="28" font-weight="500" letter-spacing="7" text-anchor="middle" fill="#7A5A52">UNITY • SERVICE • CULTURE</text>
+
+</g>
+<text x="540" y="1220" font-family="Noto Sans Bengali" font-size="72" font-weight="700" text-anchor="middle" fill="#F8F1E5">সোনাতনী যুব সংঘ</text>
+<text x="540" y="1300" font-family="Manrope, Noto Sans Bengali" font-size="38" font-weight="600" letter-spacing="4" text-anchor="middle" fill="#D4AF37">SONATONI YOUTH ASSOCIATION</text>
+<rect x="390" y="1350" width="300" height="4" rx="2" fill="#D4AF37"/>
+<text x="540" y="1450" font-family="Manrope, Noto Sans Bengali" font-size="34" font-weight="600" letter-spacing="6" text-anchor="middle" fill="#F8F1E5">ADMIN APP</text>
+<text x="540" y="1780" font-family="Manrope, Noto Sans Bengali" font-size="24" letter-spacing="6" text-anchor="middle" fill="#B9A8AC">UNITY • SERVICE • CULTURE</text>
+</svg>
