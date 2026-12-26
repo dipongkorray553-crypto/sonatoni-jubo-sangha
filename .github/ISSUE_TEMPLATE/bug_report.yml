@@ -1,0 +1,50 @@
+name: Bug Report
+description: Report a bug or visual/layout issue in the Sonatoni Youth Association app
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Bug Summary
+      description: Briefly describe what went wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: Clear steps to reproduce the issue.
+      placeholder: |
+        1. Open the app
+        2. Navigate to ...
+        3. Tap ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs Actual Behavior
+      description: What did you expect to happen, and what happened instead?
+    validations:
+      required: true
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Theme / Language
+      multiple: true
+      options:
+        - Light Theme
+        - Dark Theme
+        - Bengali (বাংলা)
+        - English
+  - type: input
+    id: device
+    attributes:
+      label: Device / Android Version / Commit
+      placeholder: "e.g., Pixel 7, Android 14, commit ef90213"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or Screenshots (Optional)
+      description: Attach relevant logs, stack traces, or screenshots if available.
