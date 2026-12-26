@@ -55,6 +55,7 @@ class MemberNavigationTest {
 
         val subScreenRoutes = listOf(
             null,
+            Routes.NOTICE_DETAILS,
             Routes.EVENTS,
             Routes.EVENT_DETAILS,
             Routes.MEETINGS,
@@ -82,6 +83,10 @@ class MemberNavigationTest {
 
     @Test
     fun `member sub-routes map cleanly to their owning root tab`() {
+        assertEquals(Routes.NOTICES, activeRootTabForRoute(Routes.NOTICES))
+        assertEquals(Routes.NOTICES, activeRootTabForRoute(Routes.NOTICE_DETAILS))
+        assertFalse(shouldShowBottomBar(Routes.NOTICE_DETAILS))
+
         assertEquals(Routes.ACTIVITIES, activeRootTabForRoute(Routes.EVENTS))
         assertEquals(Routes.ACTIVITIES, activeRootTabForRoute(Routes.EVENT_DETAILS))
         assertEquals(Routes.ACTIVITIES, activeRootTabForRoute(Routes.MEETINGS))

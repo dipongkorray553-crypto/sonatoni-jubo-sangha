@@ -41,7 +41,8 @@ fun shouldShowBottomBar(route: String?): Boolean = route != null && route in mem
  */
 fun activeRootTabForRoute(route: String?): String? = when (route) {
     Routes.HOME -> Routes.HOME
-    Routes.NOTICES -> Routes.NOTICES
+    Routes.NOTICES,
+    Routes.NOTICE_DETAILS -> Routes.NOTICES
     Routes.ACTIVITIES,
     Routes.EVENTS,
     Routes.EVENT_DETAILS,

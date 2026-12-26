@@ -60,6 +60,7 @@ import com.sonatoni.jubosangha.feature.members.MemberDetailsScreen
 import com.sonatoni.jubosangha.feature.members.MembersScreen
 import com.sonatoni.jubosangha.feature.membership.MembershipScreen
 import com.sonatoni.jubosangha.feature.more.MoreScreen
+import com.sonatoni.jubosangha.feature.notices.NoticeDetailsScreen
 import com.sonatoni.jubosangha.feature.notices.NoticesScreen
 import com.sonatoni.jubosangha.feature.notifications.NotificationsScreen
 import com.sonatoni.jubosangha.feature.profile.ProfileScreen
@@ -233,7 +234,19 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             composable(Routes.NOTICES) {
                 NoticesScreen(
                     isBn = isBn,
-                    onBack = null
+                    onBack = null,
+                    onOpenNotice = { nav.navigate(Routes.noticeDetails(it)) }
+                )
+            }
+
+            composable(
+                Routes.NOTICE_DETAILS,
+                arguments = listOf(navArgument("id") { type = NavType.StringType })
+            ) {
+                NoticeDetailsScreen(
+                    isBn = isBn,
+                    id = it.arguments?.getString("id") ?: "",
+                    onBack = { nav.popBackStack() }
                 )
             }
 
