@@ -36,13 +36,14 @@ class HomeViewModelTest {
     }
 
     @Test
-    fun `dashboard preview metrics are exposed in state`() {
+    fun `dashboard state contains no demo or hardcoded business metrics`() {
         val state = HomeViewModel().uiState.value
-        assertTrue(state.totalMembers > 0)
-        assertTrue(state.activeMembers > 0)
-        assertTrue(state.pendingApplications >= 0)
-        assertTrue(state.totalDonations >= 0)
-        assertTrue(state.monthlyIncome >= 0)
-        assertTrue(state.monthlyExpense >= 0)
+        val fields = state::class.java.declaredFields.map { it.name }.toSet()
+        assertFalse(fields.contains("totalMembers"))
+        assertFalse(fields.contains("activeMembers"))
+        assertFalse(fields.contains("pendingApplications"))
+        assertFalse(fields.contains("totalDonations"))
+        assertFalse(fields.contains("monthlyIncome"))
+        assertFalse(fields.contains("monthlyExpense"))
     }
 }
