@@ -45,7 +45,7 @@ fun MemberLoginScreen(isBn: Boolean, onLoginUnavailable: () -> Unit, onRegister:
     ScreenScaffold(title = if (isBn) "সদস্য লগইন" else "Member Login", onBack = onBack) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Spacer(Modifier.height(8.dp))
-            Image(painterResource(R.drawable.sonatoni_brand_logo), null, Modifier.size(120.dp, 150.dp))
+            Image(painterResource(R.drawable.sonatoni_main_emblem), null, Modifier.size(120.dp, 150.dp))
             OutlinedTextField(value = identity, onValueChange = { identity = it; message = null }, modifier = Modifier.fillMaxWidth(), label = { Text(if (isBn) "ইমেইল বা ফোন" else "Email or phone") }, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email), singleLine = true)
             OutlinedTextField(value = password, onValueChange = { password = it; message = null }, modifier = Modifier.fillMaxWidth(), label = { Text(if (isBn) "পাসওয়ার্ড" else "Password") }, singleLine = true, visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password), trailingIcon = { IconButton(onClick = { passwordVisible = !passwordVisible }) { Icon(if (passwordVisible) Icons.Outlined.VisibilityOff else Icons.Outlined.Visibility, contentDescription = if (passwordVisible) "Hide password" else "Show password") } })
             Button(modifier = Modifier.fillMaxWidth(), onClick = {

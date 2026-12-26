@@ -157,7 +157,7 @@ fun OrganizationHero(
                     ) {
                         Image(
                             painter = painterResource(
-                                R.drawable.sonatoni_brand_mark_light
+                                R.drawable.sonatoni_main_emblem
                             ),
                             contentDescription = "Sonatoni emblem",
                             modifier = Modifier

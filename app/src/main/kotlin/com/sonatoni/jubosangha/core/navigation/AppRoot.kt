@@ -219,7 +219,12 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             }
 
             composable(Routes.FINANCE) {
-                FinanceScreen(isBn, onBack = { nav.popBackStack() })
+                FinanceScreen(
+                    isBn,
+                    onBack = { nav.popBackStack() },
+                    onOpenIncomeExpense = { nav.navigate(Routes.INCOME_EXPENSE) },
+                    onOpenReports = { nav.navigate(Routes.REPORTS) }
+                )
             }
 
             composable(Routes.MORE) {

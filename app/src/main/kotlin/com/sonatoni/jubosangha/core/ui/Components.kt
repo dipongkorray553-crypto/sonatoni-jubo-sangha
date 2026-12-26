@@ -352,7 +352,7 @@ fun HeroBanner(
                 ) {
                     Image(
                         painter = painterResource(
-                            R.drawable.sonatoni_brand_mark_light
+                            R.drawable.sonatoni_main_emblem
                         ),
                         contentDescription = "Sonatoni Youth Association emblem",
                         modifier = Modifier.size(58.dp)

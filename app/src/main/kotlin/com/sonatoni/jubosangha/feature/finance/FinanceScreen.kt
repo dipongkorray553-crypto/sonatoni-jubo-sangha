@@ -484,4 +484,34 @@ private fun ActionCard(
     }
 }
 
-@Com
+@Composable
+private fun FinancialMetric(
+    label: String,
+    icon: ImageVector,
+    modifier: Modifier = Modifier,
+    isBn: Boolean
+) {
+    Card(
+        modifier = modifier,
+        shape = RoundedCornerShape(18.dp),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Icon(
+                icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp)
+            )
+            Text(label, style = MaterialTheme.typography.labelMedium)
+            Text(
+                if (isBn) "ডাটা পাওয়া যায়নি" else "Unavailable",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold
+            )
+        }
+    }
+}
