@@ -1,6 +1,7 @@
 
 package com.sonatoni.jubosangha.feature.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -11,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
@@ -36,8 +38,12 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.sonatoni.jubosangha.R
 import com.sonatoni.jubosangha.core.designsystem.Gold
 import com.sonatoni.jubosangha.core.designsystem.Maroon
 import com.sonatoni.jubosangha.core.designsystem.Saffron
@@ -74,22 +80,40 @@ fun HomeScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Column(
-                        verticalArrangement = Arrangement.spacedBy(2.dp)
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = if (isBn) "সোনাতনী যুব সংঘ"
-                            else "Sonatoni Youth Association",
-                            style = MaterialTheme.typography.titleMedium,
-                            color = MaterialTheme.colorScheme.onSurface
+                        Image(
+                            painter = painterResource(
+                                id = R.drawable.sonatoni_main_emblem
+                            ),
+                            contentDescription = if (isBn)
+                                "সোনাতনী যুব সংঘের লোগো"
+                            else
+                                "Sonatoni Youth Association Logo",
+                            modifier = Modifier.size(44.dp),
+                            contentScale = ContentScale.Fit
                         )
 
-                        Text(
-                            text = if (isBn) "সদস্য পোর্টাল"
-                            else "MEMBER PORTAL",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Spacer(modifier = Modifier.width(10.dp))
+
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = if (isBn) "সোনাতনী যুব সংঘ"
+                                else "Sonatoni Youth Association",
+                                style = MaterialTheme.typography.titleMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+
+                            Text(
+                                text = if (isBn) "সদস্য পোর্টাল"
+                                else "MEMBER PORTAL",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
                     }
                 },
                 actions = {
@@ -159,8 +183,7 @@ fun HomeScreen(
             // Welcome section
             item {
                 PremiumHeader(
-                    eyebrow = if (isBn) "UNITY • SERVICE • CULTURE"
-                    else "UNITY • SERVICE • CULTURE",
+                    eyebrow = "UNITY • SERVICE • CULTURE",
                     title = if (isBn) "আপনাকে স্বাগতম"
                     else "Welcome",
                     subtitle = if (isBn)
@@ -243,6 +266,182 @@ fun HomeScreen(
                             modifier = Modifier.weight(1f),
                             onClick = onOpenFinance
                         )
+                    }
+                }
+            }
+
+            // Quick navigation
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    SectionHeader(
+                        title = if (isBn) "দ্রুত কার্যক্রম"
+                        else "Quick Actions",
+                        subtitle = if (isBn)
+                            "প্রয়োজনীয় সেবাগুলো এক জায়গায়"
+                        else
+                            "Essential organization services"
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        QuickActionTile(
+                            title = if (isBn) "সদস্য" else "Members",
+                            subtitle = if (isBn) "সদস্য তালিকা" else "Directory",
+                            icon = Icons.Outlined.Groups2,
+                            accent = Maroon,
+                            onClick = onOpenMembers,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        QuickActionTile(
+                            title = if (isBn) "নোটিশ" else "Notices",
+                            subtitle = if (isBn) "ঘোষণা" else "Updates",
+                            icon = Icons.Outlined.Campaign,
+                            accent = Saffron,
+                            onClick = onOpenNotices,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        QuickActionTile(
+                            title = if (isBn) "ইভেন্ট" else "Events",
+                            subtitle = if (isBn) "ক্যালেন্ডার" else "Calendar",
+                            icon = Icons.Outlined.CalendarMonth,
+                            accent = Gold,
+                            onClick = onOpenEvents,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        QuickActionTile(
+                            title = if (isBn) "সভা" else "Meetings",
+                            subtitle = if (isBn) "সময়সূচি" else "Schedule",
+                            icon = Icons.Outlined.Groups,
+                            accent = SuccessGreen,
+                            onClick = onOpenMeetings,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        QuickActionTile(
+                            title = if (isBn) "গ্যালারি" else "Gallery",
+                            subtitle = if (isBn) "ছবি ও মিডিয়া" else "Media",
+                            icon = Icons.Outlined.PhotoLibrary,
+                            accent = Saffron,
+                            onClick = onOpenGallery,
+                            modifier = Modifier.weight(1f)
+                        )
+
+                        QuickActionTile(
+                            title = if (isBn) "প্রোফাইল" else "Profile",
+                            subtitle = if (isBn) "সংগঠন পরিচিতি" else "Organization",
+                            icon = Icons.Outlined.Business,
+                            accent = Maroon,
+                            onClick = onOpenPublicProfile,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+            }
+
+            // Finance overview
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    SectionHeader(
+                        title = if (isBn) "আর্থিক ব্যবস্থাপনা"
+                        else "Financial Management",
+                        subtitle = if (isBn)
+                            "আয়, ব্যয় ও অনুদানের হিসাব"
+                        else
+                            "Income, expenses and donations"
+                    )
+
+                    QuickActionTile(
+                        title = if (isBn) "আর্থিক সারসংক্ষেপ"
+                        else "Financial Overview",
+                        subtitle = if (isBn)
+                            "প্রকৃত লেনদেনের তথ্য সংযুক্ত হলে দেখা যাবে"
+                        else
+                            "Verified transaction data required",
+                        icon = Icons.Outlined.AccountBalanceWallet,
+                        accent = Gold,
+                        onClick = onOpenFinance,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+            }
+
+            // Events
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    SectionHeader(
+                        title = if (isBn) "আসন্ন ইভেন্ট"
+                        else "Upcoming Events",
+                        subtitle = if (isBn)
+                            "সংগঠনের কার্যক্রম ও অনুষ্ঠান"
+                        else
+                            "Organization activities and programs"
+                    )
+
+                    PremiumEmptyState(
+                        icon = Icons.Outlined.CalendarMonth,
+                        title = if (isBn)
+                            "এখনো কোনো ইভেন্ট নেই"
+                        else
+                            "No Events Available",
+                        body = if (isBn)
+                            "প্রকৃত ইভেন্টের তথ্য সংযুক্ত হলে এখানে প্রদর্শিত হবে।"
+                        else
+                            "Verified event information will appear here after data connection."
+                    )
+                }
+            }
+
+            // Notices
+            item {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    SectionHeader(
+                        title = if (isBn) "সর্বশেষ নোটিশ"
+                        else "Latest Notices",
+                        subtitle = if (isBn)
+                            "সংগঠনের গুরুত্বপূর্ণ ঘোষণা"
+                        else
+                            "Important organization announcements"
+                    )
+
+                    PremiumEmptyState(
+                        icon = Icons.Outlined.Info,
+                        title = if (isBn)
+                            "এখনো কোনো নোটিশ নেই"
+                        else
+                            "No Notices Available",
+                        body = if (isBn)
+                            "প্রকাশিত নোটিশ ডাটাবেসে যুক্ত হলে এখানে দেখা যাবে।"
+                        else
+                            "Published notices will appear here after backend connection."
+                    )
+                }
+            }
+
+            item {
+                Spacer(modifier = Modifier.height(8.dp))
+            }
+        }
+    }
+}
+        )
                     }
                 }
             }
