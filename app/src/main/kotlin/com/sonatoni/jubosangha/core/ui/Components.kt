@@ -175,18 +175,6 @@ fun EmptyState(title: String, body: String) {
 }
 
 @Composable
-fun PreviewBadge(isBn: Boolean, modifier: Modifier = Modifier) {
-    Surface(color = MaterialTheme.colorScheme.secondaryContainer, shape = RoundedCornerShape(999.dp), modifier = modifier) {
-        Text(
-            if (isBn) "প্রিভিউ ডাটা" else "Preview data",
-            modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
-            style = MaterialTheme.typography.labelSmall,
-            color = MaterialTheme.colorScheme.onSecondaryContainer
-        )
-    }
-}
-
-@Composable
 fun SimpleSearchField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
     OutlinedTextField(value = value, onValueChange = onValueChange, modifier = modifier.fillMaxWidth(), placeholder = { Text(placeholder) }, singleLine = true, shape = RoundedCornerShape(16.dp))
 }

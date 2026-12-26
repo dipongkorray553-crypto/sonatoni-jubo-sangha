@@ -16,7 +16,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.sonatoni.jubosangha.core.ui.PreviewBadge
 import com.sonatoni.jubosangha.core.ui.ScreenScaffold
 import com.sonatoni.jubosangha.core.ui.SectionTitle
 
@@ -24,7 +23,7 @@ import com.sonatoni.jubosangha.core.ui.SectionTitle
 fun SettingsScreen(isBn: Boolean, darkTheme: Boolean, onBack: () -> Unit, onToggleTheme: () -> Unit, onToggleLanguage: () -> Unit) {
     ScreenScaffold(title = if (isBn) "সেটিংস" else "Settings", onBack = onBack) {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            item { PreviewBadge(isBn); Spacer(Modifier.height(8.dp)) }
+
             item {
                 SectionTitle(if (isBn) "অ্যাপ পছন্দ" else "App preferences")
                 SettingSwitch(if (isBn) "ডার্ক থিম" else "Dark theme", if (isBn) "গাঢ়/হালকা মোড পরিবর্তন" else "Switch dark/light mode", darkTheme, onToggleTheme)
