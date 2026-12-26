@@ -14,9 +14,9 @@ class BrandIdentityTest {
 
     @Test
     fun primaryBrandColorsMatchTheBrandSpecification() {
-        assertEquals(0xFF591D2B.toInt(), Maroon.toArgb())
-        assertEquals(0xFFD4AF37.toInt(), Gold.toArgb())
-        assertEquals(0xFFF8F1E5.toInt(), Ivory.toArgb())
-        assertEquals(0xFF12090D.toInt(), Charcoal.toArgb())
+        assertEquals(0xFF641D35.toInt(), Maroon.toArgb())
+        assertEquals(0xFFC9A45C.toInt(), Gold.toArgb())
+        assertEquals(0xFFFAF6EE.toInt(), Ivory.toArgb())
+        assertEquals(0xFF171216.toInt(), Charcoal.toArgb())
     }
 }
