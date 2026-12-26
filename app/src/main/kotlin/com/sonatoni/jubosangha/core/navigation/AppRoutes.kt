@@ -23,6 +23,9 @@ object Routes {
     const val PROFILE = "profile"
     const val ADMIN = "admin"
     const val SETTINGS = "settings"
+    const val MEMBER_LOGIN = "member_login"
+    const val MEMBER_REGISTER = "member_register"
+    const val ADMIN_LOGIN = "admin_login"
 
     fun memberDetails(id: String) = "member_details/$id"
     fun eventDetails(id: String) = "event_details/$id"

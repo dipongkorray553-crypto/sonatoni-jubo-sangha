@@ -24,8 +24,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.sonatoni.jubosangha.feature.admin.AdminDashboardScreen
-import com.sonatoni.jubosangha.feature.applications.ApplicationApprovalScreen
+import com.sonatoni.jubosangha.feature.auth.AdminLoginScreen
+import com.sonatoni.jubosangha.feature.auth.MemberLoginScreen
+import com.sonatoni.jubosangha.feature.auth.MemberRegistrationScreen
+import com.sonatoni.jubosangha.feature.auth.UnauthorizedAdminScreen
 import com.sonatoni.jubosangha.feature.applications.MembershipApplicationScreen
 import com.sonatoni.jubosangha.feature.committee.CommitteeScreen
 import com.sonatoni.jubosangha.feature.events.EventDetailsScreen
@@ -106,7 +108,7 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             composable(Routes.PUBLIC_PROFILE) { PublicProfileScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.MEMBER_DETAILS, arguments = listOf(navArgument("id") { type = NavType.StringType })) { MemberDetailsScreen(isBn, it.arguments?.getString("id") ?: "", onBack = { nav.popBackStack() }) }
             composable(Routes.MEMBERSHIP_APPLICATION) { MembershipApplicationScreen(isBn, onBack = { nav.popBackStack() }) }
-            composable(Routes.APPLICATION_APPROVAL) { ApplicationApprovalScreen(isBn, onBack = { nav.popBackStack() }) }
+            composable(Routes.APPLICATION_APPROVAL) { UnauthorizedAdminScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.COMMITTEE) { CommitteeScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.NOTICES) { NoticesScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.EVENTS) { EventsScreen(isBn, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(Routes.eventDetails(it)) }) }
@@ -119,8 +121,11 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             composable(Routes.GALLERY) { GalleryScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.NOTIFICATIONS) { NotificationsScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.PROFILE) { ProfileScreen(isBn, onBack = { nav.popBackStack() }) }
-            composable(Routes.ADMIN) { AdminDashboardScreen(isBn, onBack = { nav.popBackStack() }, onOpen = { nav.navigate(it) }) }
+            composable(Routes.ADMIN) { UnauthorizedAdminScreen(isBn, onBack = { nav.popBackStack() }) }
             composable(Routes.SETTINGS) { SettingsScreen(isBn, darkTheme = state.darkTheme, onBack = { nav.popBackStack() }, onToggleTheme = homeViewModel::toggleTheme, onToggleLanguage = homeViewModel::toggleLanguage) }
+            composable(Routes.MEMBER_LOGIN) { MemberLoginScreen(isBn, onLoginUnavailable = {}, onRegister = { nav.navigate(Routes.MEMBER_REGISTER) }, onBack = { nav.popBackStack() }) }
+            composable(Routes.MEMBER_REGISTER) { MemberRegistrationScreen(isBn, onRegisterUnavailable = {}, onBack = { nav.popBackStack() }) }
+            composable(Routes.ADMIN_LOGIN) { AdminLoginScreen(isBn, onLoginUnavailable = {}, onBack = { nav.popBackStack() }) }
         }
     }
 }

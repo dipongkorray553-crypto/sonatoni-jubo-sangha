@@ -23,8 +23,8 @@ data class MoreItem(val titleBn: String, val titleEn: String, val bodyBn: String
 fun MoreScreen(isBn: Boolean, onOpen: (String) -> Unit) {
     val items = listOf(
         MoreItem("সাংগঠনিক প্রোফাইল","Public Organization Profile","সংগঠন পরিচিতি, মিশন ও কমিটি","Organization info, mission and committee", Routes.PUBLIC_PROFILE),
-        MoreItem("সদস্য আবেদন","Membership Application","নতুন সদস্য আবেদন ফর্ম","New member application form", Routes.MEMBERSHIP_APPLICATION),
-        MoreItem("আবেদন অনুমোদন","Application Approval","অপেক্ষমাণ আবেদন পর্যালোচনা","Review pending applications", Routes.APPLICATION_APPROVAL),
+        MoreItem("সদস্য লগইন","Member Login","সদস্য সাইন-ইন UI — ব্যাকএন্ড সংযুক্ত নয়","Member sign-in UI — backend not connected", Routes.MEMBER_LOGIN),
+        MoreItem("অ্যাডমিন লগইন","Admin Login","নিরাপদ প্রশাসনিক লগইন UI — ব্যাকএন্ড সংযুক্ত নয়","Secure admin login UI — backend not connected", Routes.ADMIN_LOGIN),
         MoreItem("কমিটি ব্যবস্থাপনা","Committee Management","কমিটির ভূমিকা ও দায়িত্ব","Committee roles and responsibilities", Routes.COMMITTEE),
         MoreItem("নোটিশ ও ঘোষণা","Notices & Announcements","সকল নোটিশ ও আপডেট","All notices and updates", Routes.NOTICES),
         MoreItem("ইভেন্ট ব্যবস্থাপনা","Event Management","ইভেন্ট তালিকা ও নিবন্ধন","Event list and registration", Routes.EVENTS),
