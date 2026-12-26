@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
@@ -24,6 +25,7 @@ import androidx.compose.material.icons.outlined.BarChart
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.ReceiptLong
+import androidx.compose.material.icons.outlined.Assessment
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -31,6 +33,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -51,7 +55,9 @@ import com.sonatoni.jubosangha.core.ui.SectionHeader
 @Composable
 fun FinanceScreen(
     isBn: Boolean,
-    onBack: () -> Unit
+    onBack: () -> Unit,
+    onOpenIncomeExpense: () -> Unit,
+    onOpenReports: () -> Unit
 ) {
     val periods = if (isBn) {
         listOf("এই মাস", "গত মাস", "সার্বক্ষণিক")
@@ -81,12 +87,10 @@ fun FinanceScreen(
             verticalArrangement = Arrangement.spacedBy(20.dp)
         ) {
 
-            // Header
             item {
                 PremiumHeader(
                     eyebrow = if (isBn) "সংগঠনের অর্থ বিভাগ" else "PUBLIC FINANCE DESK",
-                    title = if (isBn) "আর্থিক স্বচ্ছতা"
-                    else "Financial Transparency",
+                    title = if (isBn) "আর্থিক স্বচ্ছতা" else "Financial Transparency",
                     subtitle = if (isBn)
                         "সংগঠনের প্রকাশযোগ্য আয়, ব্যয় ও অনুদানের হিসাব"
                     else
@@ -94,7 +98,6 @@ fun FinanceScreen(
                 )
             }
 
-            // Public information notice
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -107,7 +110,7 @@ fun FinanceScreen(
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Info,
+                            Icons.Outlined.Info,
                             contentDescription = null,
                             tint = primary
                         )
@@ -124,14 +127,12 @@ fun FinanceScreen(
                 }
             }
 
-            // Period selector
             item {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     SectionHeader(
-                        title = if (isBn) "সময়কাল নির্বাচন"
-                        else "Select Period",
+                        title = if (isBn) "সময়কাল নির্বাচন" else "Select Period",
                         subtitle = if (isBn)
                             "যে সময়ের হিসাব দেখতে চান"
                         else
@@ -141,9 +142,7 @@ fun FinanceScreen(
                     LazyRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
-                        items(periods.size) { index ->
-                            val label = periods[index]
-
+                        items(periods) { label ->
                             FilterChip(
                                 selected = period == label,
                                 onClick = { period = label },
@@ -154,7 +153,6 @@ fun FinanceScreen(
                 }
             }
 
-            // Financial overview
             item {
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -162,9 +160,7 @@ fun FinanceScreen(
                     colors = CardDefaults.cardColors(
                         containerColor = primary
                     ),
-                    elevation = CardDefaults.cardElevation(
-                        defaultElevation = 5.dp
-                    )
+                    elevation = CardDefaults.cardElevation(5.dp)
                 ) {
                     Column(
                         modifier = Modifier
@@ -190,15 +186,13 @@ fun FinanceScreen(
                                 verticalArrangement = Arrangement.spacedBy(7.dp)
                             ) {
                                 Text(
-                                    text = if (isBn) "নেট ব্যালেন্স"
-                                    else "Net Balance",
+                                    if (isBn) "নেট ব্যালেন্স" else "Net Balance",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = MaterialTheme.colorScheme.onPrimary
                                 )
 
                                 Text(
-                                    text = if (isBn) "তথ্য পাওয়া যায়নি"
-                                    else "Data Unavailable",
+                                    if (isBn) "তথ্য পাওয়া যায়নি" else "Data Unavailable",
                                     style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onPrimary
@@ -225,7 +219,7 @@ fun FinanceScreen(
                                     )
 
                                     Text(
-                                        text = period,
+                                        period,
                                         style = MaterialTheme.typography.labelSmall,
                                         color = MaterialTheme.colorScheme.onPrimary
                                     )
@@ -255,14 +249,12 @@ fun FinanceScreen(
                 }
             }
 
-            // Cash flow
             item {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     SectionHeader(
-                        title = if (isBn) "আর্থিক প্রবাহ"
-                        else "Financial Activity",
+                        title = if (isBn) "আর্থিক প্রবাহ" else "Financial Activity",
                         subtitle = if (isBn)
                             "আয় ও ব্যয়ের পরিসংখ্যান"
                         else
@@ -294,7 +286,7 @@ fun FinanceScreen(
                                 contentAlignment = Alignment.Center
                             ) {
                                 Icon(
-                                    imageVector = Icons.Outlined.BarChart,
+                                    Icons.Outlined.BarChart,
                                     contentDescription = null,
                                     tint = primary,
                                     modifier = Modifier.size(34.dp)
@@ -304,7 +296,7 @@ fun FinanceScreen(
                             Spacer(Modifier.height(12.dp))
 
                             Text(
-                                text = if (isBn) "চার্টের তথ্য এখনো নেই"
+                                if (isBn) "চার্টের তথ্য এখনো নেই"
                                 else "Chart Data Unavailable",
                                 style = MaterialTheme.typography.titleSmall,
                                 fontWeight = FontWeight.Bold
@@ -323,44 +315,44 @@ fun FinanceScreen(
                 }
             }
 
-            // Category breakdown
             item {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
-                ) {
-                    SectionHeader(
-                        title = if (isBn) "হিসাবের বিভাগ"
-                        else "Financial Categories",
-                        subtitle = if (isBn)
-                            "আয় ও ব্যয়ের শ্রেণিবিভাগ"
-                        else
-                            "Income and expense classification"
-                    )
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        CategoryTile(
-                            title = if (isBn) "আয়ের বিভাগ"
-                            else "Income Categories",
-                            icon = Icons.Outlined.ArrowDownward,
-                            modifier = Modifier.weight(1f),
-                            isBn = isBn
-                        )
-
-                        CategoryTile(
-                            title = if (isBn) "ব্যয়ের বিভাগ"
-                            else "Expense Categories",
-                            icon = Icons.Outlined.ArrowUpward,
-                            modifier = Modifier.weight(1f),
-                            isBn = isBn
-                        )
-                    }
-                }
+                SectionHeader(
+                    title = if (isBn) "আর্থিক ব্যবস্থাপনা" else "Financial Management",
+                    subtitle = if (isBn)
+                        "বিস্তারিত হিসাব ও রিপোর্ট দেখুন"
+                    else
+                        "Explore detailed records and reports"
+                )
             }
 
-            // Transactions
+            item {
+                ActionCard(
+                    title = if (isBn) "আয় ও ব্যয়ের হিসাব"
+                    else "Income & Expense Records",
+                    description = if (isBn)
+                        "সংগঠনের আয়, ব্যয় এবং লেনদেনের বিস্তারিত দেখুন।"
+                    else
+                        "View organizational income, expenses and transaction details.",
+                    icon = Icons.Outlined.AccountBalanceWallet,
+                    buttonLabel = if (isBn) "হিসাব দেখুন" else "View Records",
+                    onClick = onOpenIncomeExpense
+                )
+            }
+
+            item {
+                ActionCard(
+                    title = if (isBn) "আর্থিক রিপোর্ট"
+                    else "Financial Reports",
+                    description = if (isBn)
+                        "সংগঠনের আর্থিক প্রতিবেদন ও সারসংক্ষেপ দেখুন।"
+                    else
+                        "View organizational financial reports and summaries.",
+                    icon = Icons.Outlined.Assessment,
+                    buttonLabel = if (isBn) "রিপোর্ট দেখুন" else "View Reports",
+                    onClick = onOpenReports
+                )
+            }
+
             item {
                 Column(
                     verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -390,7 +382,6 @@ fun FinanceScreen(
                 }
             }
 
-            // Privacy note
             item {
                 Surface(
                     modifier = Modifier.fillMaxWidth(),
@@ -402,7 +393,7 @@ fun FinanceScreen(
                         verticalArrangement = Arrangement.spacedBy(6.dp)
                     ) {
                         Text(
-                            text = if (isBn) "তথ্যের গোপনীয়তা"
+                            if (isBn) "তথ্যের গোপনীয়তা"
                             else "Financial Data Privacy",
                             style = MaterialTheme.typography.titleSmall,
                             fontWeight = FontWeight.Bold
@@ -428,70 +419,69 @@ fun FinanceScreen(
 }
 
 @Composable
-private fun FinancialMetric(
-    label: String,
-    icon: ImageVector,
-    modifier: Modifier,
-    isBn: Boolean
-) {
-    Surface(
-        modifier = modifier,
-        shape = RoundedCornerShape(16.dp),
-        color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.10f)
-    ) {
-        Column(
-            modifier = Modifier.padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onPrimary,
-                modifier = Modifier.size(21.dp)
-            )
-
-            Text(
-                text = label,
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.85f)
-            )
-
-            Text(
-                text = if (isBn) "পাওয়া যায়নি" else "Unavailable",
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onPrimary
-            )
-        }
-    }
-}
-
-@Composable
-private fun CategoryTile(
+private fun ActionCard(
     title: String,
+    description: String,
     icon: ImageVector,
-    modifier: Modifier,
-    isBn: Boolean
+    buttonLabel: String,
+    onClick: () -> Unit
 ) {
     Card(
-        modifier = modifier,
-        shape = RoundedCornerShape(20.dp),
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(2.dp)
+        elevation = CardDefaults.cardElevation(3.dp)
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(15.dp),
-            verticalArrangement = Arrangement.spacedBy(9.dp)
+                .padding(18.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            Icon(
-                imageVector = icon,
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.primary,
-                modifier =dySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Surface(
+                    shape = RoundedCornerShape(15.dp),
+                    color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)
+                ) {
+                    Icon(
+                        icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(12.dp).size(25.dp)
+                    )
+                }
+
+                Column(
+                    modifier = Modifier.weight(1f),
+                    verticalArrangement = Arrangement.spacedBy(5.dp)
+                ) {
+                    Text(
+                        title,
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Text(
+                        description,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Button(
+                onClick = onClick,
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text(buttonLabel)
+            }
         }
     }
 }
+
+@Com
