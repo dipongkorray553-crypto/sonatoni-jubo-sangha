@@ -5,7 +5,7 @@ import com.sonatoni.jubosangha.core.ui.BackendRequiredState
 import com.sonatoni.jubosangha.core.ui.ScreenScaffold
 
 @Composable
-fun FinanceScreen(isBn: Boolean, onBack: () -> Unit, onDonations: () -> Unit, onIncomeExpense: () -> Unit, onReceipt: () -> Unit, onReports: () -> Unit) {
+fun FinanceScreen(isBn: Boolean, onBack: () -> Unit) {
     ScreenScaffold(title = if (isBn) "হিসাব" else "Finance", onBack = onBack) {
         BackendRequiredState(isBn)
     }
