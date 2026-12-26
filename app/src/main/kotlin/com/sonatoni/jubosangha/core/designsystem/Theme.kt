@@ -1,4 +1,3 @@
-
 package com.sonatoni.jubosangha.core.designsystem
 
 import android.os.Build
@@ -9,82 +8,83 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val LightColors = lightColorScheme(
-    primary = Maroon,
+    primary = RoyalBurgundy,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFF2D9DE),
-    onPrimaryContainer = DeepMaroon,
+    primaryContainer = RoseParchment,
+    onPrimaryContainer = DeepBurgundy,
 
-    secondary = Saffron,
+    secondary = MutedSaffron,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFF7E2D2),
+    secondaryContainer = SaffronContainerLight,
     onSecondaryContainer = SaffronDark,
 
-    tertiary = ChampagneGold,
-    onTertiary = Charcoal,
-    tertiaryContainer = Color(0xFFF4E6BD),
-    onTertiaryContainer = Color(0xFF59420F),
+    tertiary = ChampagneSoft,
+    onTertiary = OnChampagneText,
+    tertiaryContainer = GoldLight,
+    onTertiaryContainer = OnGoldText,
 
-    background = CreamBackground,
-    onBackground = PrimaryTextLight,
+    background = WarmIvory,
+    onBackground = InkEspresso,
 
-    surface = CreamSurface,
-    onSurface = PrimaryTextLight,
-    surfaceVariant = IvoryDark,
-    onSurfaceVariant = SecondaryTextLight,
+    surface = IvorySurface,
+    onSurface = InkEspresso,
+    surfaceVariant = SandTint,
+    onSurfaceVariant = WarmSlate,
 
-    outline = CardStrokeLight,
-    outlineVariant = GlassBorderLight,
+    outline = HairlineSand,
+    outlineVariant = HairlineSand.copy(alpha = 0.7f),
 
     error = DangerRed,
     onError = Color.White,
-    errorContainer = Color(0xFFFCE8E6),
-    onErrorContainer = Color(0xFF8C1D18),
+    errorContainer = ErrorContainerLight,
+    onErrorContainer = OnErrorContainerLight,
 
     scrim = Color(0x80000000)
 )
 
 private val DarkColors = darkColorScheme(
-    primary = ChampagneGold,
-    onPrimary = ObsidianBackground,
+    primary = ChampagneSoft,
+    onPrimary = ObsidianCanvas,
     primaryContainer = BurgundyElevated,
-    onPrimaryContainer = WarmWhite,
+    onPrimaryContainer = CreamText,
 
-    secondary = SaffronLight,
-    onSecondary = ObsidianBackground,
-    secondaryContainer = Color(0xFF5A3425),
-    onSecondaryContainer = WarmWhite,
+    secondary = SaffronGlow,
+    onSecondary = ObsidianCanvas,
+    secondaryContainer = SaffronContainerDark,
+    onSecondaryContainer = CreamText,
 
-    tertiary = GoldLight,
-    onTertiary = ObsidianBackground,
-    tertiaryContainer = Color(0xFF51401F),
-    onTertiaryContainer = Color(0xFFFFE8AE),
+    tertiary = RoyalGold,
+    onTertiary = ObsidianCanvas,
+    tertiaryContainer = GoldContainerDark,
+    onTertiaryContainer = GoldLight,
 
-    background = BurgundyBackground,
-    onBackground = PrimaryTextDark,
+    background = ObsidianCanvas,
+    onBackground = CreamText,
 
-    surface = BurgundySurface,
-    onSurface = PrimaryTextDark,
-    surfaceVariant = BurgundyElevated,
-    onSurfaceVariant = SecondaryTextDark,
+    surface = ObsidianPlum,
+    onSurface = CreamText,
+    surfaceVariant = PlumElevated,
+    onSurfaceVariant = DustySilver,
 
-    outline = CardStrokeDark,
-    outlineVariant = GlassBorderDark,
+    outline = GoldHairline,
+    outlineVariant = GoldHairline.copy(alpha = 0.7f),
 
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    error = ErrorDark,
+    onError = OnErrorDark,
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
 
     scrim = Color(0x99000000)
 )
 
 /**
- * Separate premium administrative identity.
- * Obsidian Black + Royal Gold.
+ * Isolated administrative theme (Obsidian Black + Royal Gold).
+ * Not applied to member-facing flows.
  */
 private val AdminColors = darkColorScheme(
     primary = AdminGold,
@@ -99,8 +99,8 @@ private val AdminColors = darkColorScheme(
 
     tertiary = ChampagneGold,
     onTertiary = ObsidianBackground,
-    tertiaryContainer = Color(0xFF51401F),
-    onTertiaryContainer = Color(0xFFFFE8AE),
+    tertiaryContainer = GoldContainerDark,
+    onTertiaryContainer = GoldLight,
 
     background = ObsidianBackground,
     onBackground = WarmWhite,
@@ -113,10 +113,10 @@ private val AdminColors = darkColorScheme(
     outline = AdminGoldMuted,
     outlineVariant = Color(0xFF39352D),
 
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
+    error = ErrorDark,
+    onError = OnErrorDark,
+    errorContainer = ErrorContainerDark,
+    onErrorContainer = OnErrorContainerDark,
 
     scrim = Color(0xCC000000)
 )
@@ -125,35 +125,30 @@ private val AdminColors = darkColorScheme(
 fun SonatoniJuboSanghaTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
     dynamicColor: Boolean = false,
+    useBengali: Boolean = true,
     content: @Composable () -> Unit
 ) {
     val colorScheme = when {
         dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
             val context = LocalContext.current
-
-            if (darkTheme) {
-                dynamicDarkColorScheme(context)
-            } else {
-                dynamicLightColorScheme(context)
-            }
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-
         darkTheme -> DarkColors
-
         else -> LightColors
     }
 
+    val typography = remember(useBengali) { sonatoniTypography(isBengali = useBengali) }
+
     MaterialTheme(
         colorScheme = colorScheme,
-        typography = SonatoniTypography,
+        typography = typography,
+        shapes = SonatoniShapes,
         content = content
     )
 }
 
 /**
- * Dedicated Admin theme.
- * Uses Obsidian Black + Royal Gold independently
- * from the public/member theme.
+ * Dedicated Admin theme preserved for future separate admin app/module.
  */
 @Composable
 fun SonatoniAdminTheme(
@@ -162,6 +157,7 @@ fun SonatoniAdminTheme(
     MaterialTheme(
         colorScheme = AdminColors,
         typography = SonatoniTypography,
+        shapes = SonatoniShapes,
         content = content
     )
 }

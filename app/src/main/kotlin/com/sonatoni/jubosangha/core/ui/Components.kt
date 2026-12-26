@@ -80,7 +80,7 @@ fun ScreenScaffold(
                             onClick = onBack,
                             modifier = Modifier
                                 .padding(start = 4.dp)
-                                .size(44.dp)
+                                .size(48.dp)
                                 .clip(CircleShape)
                                 .background(
                                     MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.75f)

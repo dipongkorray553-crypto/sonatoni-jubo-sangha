@@ -66,7 +66,7 @@ fun PremiumHeader(
             Text(
                 eyebrow.uppercase(),
                 style = MaterialTheme.typography.labelMedium,
-                color = ChampagneGold,
+                color = MaterialTheme.colorScheme.secondary,
                 fontWeight = FontWeight.Bold
             )
 
@@ -139,32 +139,11 @@ fun OrganizationHero(
                 Row(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Box(
-                        Modifier
-                            .size(72.dp)
-                            .clip(CircleShape)
-                            .background(
-                                Brush.linearGradient(
-                                    listOf(
-                                        Color(0xFFFFF9EA),
-                                        Ivory,
-                                        Color(0xFFE8D6B7)
-                                    )
-                                )
-                            )
-                            .padding(7.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Image(
-                            painter = painterResource(
-                                R.drawable.sonatoni_main_emblem
-                            ),
-                            contentDescription = "Sonatoni emblem",
-                            modifier = Modifier
-                                .size(58.dp)
-                                .clip(CircleShape)
-                        )
-                    }
+                    SonatoniEmblem(
+                        size = 68.dp,
+                        showGoldRing = true,
+                        contentDescription = if (isBn) titleBn else titleEn
+                    )
 
                     Spacer(Modifier.width(15.dp))
 
@@ -392,72 +371,13 @@ fun PremiumEmptyState(
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .border(
-                BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outline.copy(alpha = 0.55f)
-                ),
-                PremiumCardShape
-            ),
-        shape = PremiumCardShape,
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f)
-        ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp)
-    ) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(26.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(11.dp)
-        ) {
-            Box(
-                Modifier
-                    .size(82.dp)
-                    .clip(CircleShape)
-                    .background(
-                        Brush.radialGradient(
-                            listOf(
-                                Gold.copy(alpha = 0.24f),
-                                Gold.copy(alpha = 0.09f),
-                                Color.Transparent
-                            )
-                        )
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    icon,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(36.dp)
-                )
-            }
-
-            Text(
-                title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurface
-            )
-
-            Text(
-                body,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            if (actionLabel != null && onAction != null) {
-                Button(onClick = onAction) {
-                    Text(actionLabel)
-                }
-            }
-        }
-    }
+    BrandEmptyState(
+        icon = icon,
+        title = title,
+        body = body,
+        actionLabel = actionLabel,
+        onAction = onAction
+    )
 }
 
 @Composable

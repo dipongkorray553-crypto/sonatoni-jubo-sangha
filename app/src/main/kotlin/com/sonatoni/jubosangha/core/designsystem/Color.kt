@@ -1,97 +1,107 @@
-
 package com.sonatoni.jubosangha.core.designsystem
 
 import androidx.compose.ui.graphics.Color
 
 // =====================================================
-// SONATONI YOUTH ASSOCIATION
-// PREMIUM LIQUID GLASS BRAND COLOR SYSTEM
+// SONATONI YOUTH ASSOCIATION — PREMIUM DESIGN TOKENS
+// Source of truth: docs/PREMIUM_DESIGN_SYSTEM.md
 // =====================================================
 
-// Brand palette
-val Saffron = Color(0xFFB85C27)
-val Maroon = Color(0xFF591D2B)
-val DeepMaroon = Color(0xFF7C2638)
-val Gold = Color(0xFFD4AF37)
-val Ivory = Color(0xFFF8F1E5)
-val Charcoal = Color(0xFF12090D)
+// --- Light Theme: Warm Ivory Heritage ---
+val RoyalBurgundy = Color(0xFF641D35)
+val DeepBurgundy = Color(0xFF3D1023)
+val RoseParchment = Color(0xFFF3DFE5)
+val MutedSaffron = Color(0xFFA95422)
+val RoyalGold = Color(0xFFC9A45C)
+val ChampagneSoft = Color(0xFFE7D5AD)
+val WarmIvory = Color(0xFFFAF6EE)
+val IvorySurface = Color(0xFFFFFCF7)
+val SandTint = Color(0xFFEFE7DA)
+val InkEspresso = Color(0xFF23151B)
+val WarmSlate = Color(0xFF5E4D53)
+val HairlineSand = Color(0xFFDDD0BE)
 
-val DarkSurface = Color(0xFF30131F)
-val AdminElevatedSurface = Color(0xFF411B2A)
-val AdminMutedText = Color(0xFFB9A8AC)
+// --- Dark Theme: Obsidian & Burgundy ---
+val ObsidianCanvas = Color(0xFF171216)
+val ObsidianPlum = Color(0xFF22191E)
+val PlumElevated = Color(0xFF2E2128)
+val BurgundyElevated = Color(0xFF4E1B2F)
+val SaffronGlow = Color(0xFFE29A67)
+val CreamText = Color(0xFFF6EFE4)
+val DustySilver = Color(0xFFC8B9BD)
+val GoldHairline = Color(0xFF4A3A36)
 
-// Supporting tones
-val SaffronLight = Color(0xFFD9895A)
-val SaffronDark = Color(0xFF8A3F12)
-val MaroonLight = Color(0xFF7A3A49)
-val MaroonSoft = Color(0xFF6D3340)
-val IvoryDark = Color(0xFFEDE2CF)
-val IvoryWarm = Color(0xFFF3E8D8)
-val SurfaceLight = Color(0xFFFFFBF6)
-val SurfaceDark = AdminElevatedSurface
-val OnSurfaceDark = Color(0xFFF8F1E5)
-val MutedText = Color(0xFF6B5E5A)
-val MutedTextDark = AdminMutedText
+// --- Semantic Status Tokens ---
+val SuccessGreen = Color(0xFF2A7456)
+val SuccessGreenDark = Color(0xFF7AD0AA)
+val WarningAmber = Color(0xFFA66A14)
+val WarningAmberDark = Color(0xFFF0BA63)
+val DangerRed = Color(0xFFA93232)
+val InformationBlue = Color(0xFF2C5F7D)
+val InformationBlueDark = Color(0xFF93C6E4)
 
-// Status colors
-val SuccessGreen = Color(0xFF2E7D5B)
-val WarningAmber = Color(0xFFCC8A2B)
-val DangerRed = Color(0xFFB44A4A)
-val InformationBlue = Color(0xFF376A89)
+// --- Text-on-Accent Tokens (WCAG AA/AAA) ---
+val OnGoldText = Color(0xFF3D2B0B)
+val OnChampagneText = Color(0xFF3B290A)
+val SaffronContainerLight = Color(0xFFF7E2D2)
+val SaffronDark = Color(0xFF7A3A12)
+val SaffronContainerDark = Color(0xFF553221)
+val GoldContainerDark = Color(0xFF4B3B1C)
+val ErrorContainerLight = Color(0xFFFCE8E6)
+val OnErrorContainerLight = Color(0xFF7A1C17)
+val ErrorDark = Color(0xFFFFB4AB)
+val OnErrorDark = Color(0xFF690005)
+val ErrorContainerDark = Color(0xFF93000A)
+val OnErrorContainerDark = Color(0xFFFFDAD6)
 
-val DisabledSurface = Color(0xFFE1D8CE)
-val DisabledContent = Color(0xFF756D68)
+// --- Compatibility Aliases (preserves existing screen imports) ---
+val Maroon = RoyalBurgundy
+val DeepMaroon = DeepBurgundy
+val MaroonLight = Color(0xFF7D2E49)
+val MaroonSoft = Color(0xFF6D2B42)
+val Saffron = MutedSaffron
+val SaffronLight = SaffronGlow
+val Gold = RoyalGold
+val ChampagneGold = ChampagneSoft
+val GoldLight = Color(0xFFF2E5C4)
+val GoldDeep = Color(0xFF9A7734)
+val GoldGlow = Color(0x33C9A45C)
+val Ivory = WarmIvory
+val IvoryDark = SandTint
+val IvoryWarm = Color(0xFFF4EDE0)
+val Charcoal = ObsidianCanvas
 
-// Existing borders
-val CardStrokeLight = Color(0xFFE6D7C5)
-val CardStrokeDark = Color(0xFF4A3A42)
+val WarmWhite = IvorySurface
+val CreamBackground = WarmIvory
+val CreamSurface = IvorySurface
+val SurfaceLight = IvorySurface
+val SurfaceDark = PlumElevated
+val DarkSurface = ObsidianPlum
+val OnSurfaceDark = CreamText
+val MutedText = WarmSlate
+val MutedTextDark = DustySilver
 
-// =====================================================
-// NEW: PREMIUM LIQUID GLASS - MEMBER THEME
-// =====================================================
+val PrimaryTextLight = InkEspresso
+val SecondaryTextLight = WarmSlate
+val PrimaryTextDark = CreamText
+val SecondaryTextDark = DustySilver
 
-val GlassSurfaceLight = Color(0xCCFFFBF6)
-val GlassSurfaceSoft = Color(0x99FFFFFF)
-val GlassHighlightLight = Color(0x66FFFFFF)
-val GlassBorderLight = Color(0x80FFFFFF)
-val GlassShadowLight = Color(0x1F591D2B)
+val DisabledSurface = Color(0xFFE5DCD1)
+val DisabledContent = Color(0xFF72656A)
 
-val ChampagneGold = Color(0xFFE5C77B)
-val GoldLight = Color(0xFFF3DEA5)
-val GoldDeep = Color(0xFFAA8127)
-val GoldGlow = Color(0x40D4AF37)
+val CardStrokeLight = HairlineSand
+val CardStrokeDark = GoldHairline
+val GlassBorderLight = HairlineSand
+val GlassBorderDark = GoldHairline
 
-val BurgundyBackground = Color(0xFF2A101A)
-val BurgundySurface = Color(0xFF451927)
-val BurgundyElevated = Color(0xFF63263A)
+val BurgundyBackground = ObsidianCanvas
+val BurgundySurface = ObsidianPlum
 
-// =====================================================
-// NEW: PREMIUM LIQUID GLASS - DARK / ADMIN THEME
-// =====================================================
-
-val GlassSurfaceDark = Color(0xCC30131F)
-val GlassSurfaceDarkSoft = Color(0x99411B2A)
-val GlassHighlightDark = Color(0x26FFFFFF)
-val GlassBorderDark = Color(0x40D4AF37)
-val GlassShadowDark = Color(0x66000000)
-
+// --- Isolated Admin Tokens (not used in member-facing flows) ---
 val ObsidianBackground = Color(0xFF100B0E)
 val ObsidianSurface = Color(0xFF1D1419)
 val ObsidianElevated = Color(0xFF291B22)
-
+val AdminElevatedSurface = ObsidianElevated
+val AdminMutedText = Color(0xFFB9A8AC)
 val AdminGold = Color(0xFFE0BD64)
 val AdminGoldMuted = Color(0xFFAA914F)
-
-// =====================================================
-// NEW: PREMIUM BACKGROUND & TEXT
-// =====================================================
-
-val WarmWhite = Color(0xFFFFFDF9)
-val CreamBackground = Color(0xFFF8F1E5)
-val CreamSurface = Color(0xFFFFF9F0)
-
-val PrimaryTextLight = Color(0xFF28151B)
-val SecondaryTextLight = Color(0xFF76636A)
-
-val PrimaryTextDark = Color(0xFFF8F1E5)
-val SecondaryTextDark = Color(0xFFB9A8AC)
