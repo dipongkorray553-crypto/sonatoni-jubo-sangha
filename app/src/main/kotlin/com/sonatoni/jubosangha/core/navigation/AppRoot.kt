@@ -1,44 +1,49 @@
-
 package com.sonatoni.jubosangha.core.navigation
 
-import androidx.compose.foundation.BorderStroke
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ListAlt
-import androidx.compose.material.icons.outlined.AccountBalanceWallet
-import androidx.compose.material.icons.outlined.GridView
+import androidx.compose.material.icons.outlined.Badge
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.Campaign
 import androidx.compose.material.icons.outlined.Home
-import androidx.compose.material.icons.outlined.People
+import androidx.compose.material.icons.outlined.Person
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarDefaults
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
-import com.sonatoni.jubosangha.feature.auth.AdminLoginScreen
+import com.sonatoni.jubosangha.core.designsystem.BrandMotion
+import com.sonatoni.jubosangha.feature.activities.ActivitiesScreen
+import com.sonatoni.jubosangha.feature.applications.MembershipApplicationScreen
 import com.sonatoni.jubosangha.feature.auth.MemberLoginScreen
 import com.sonatoni.jubosangha.feature.auth.MemberRegistrationScreen
-import com.sonatoni.jubosangha.feature.auth.UnauthorizedAdminScreen
-import com.sonatoni.jubosangha.feature.applications.MembershipApplicationScreen
 import com.sonatoni.jubosangha.feature.committee.CommitteeScreen
 import com.sonatoni.jubosangha.feature.events.EventDetailsScreen
 import com.sonatoni.jubosangha.feature.events.EventsScreen
@@ -53,6 +58,7 @@ import com.sonatoni.jubosangha.feature.home.HomeViewModel
 import com.sonatoni.jubosangha.feature.meetings.MeetingsScreen
 import com.sonatoni.jubosangha.feature.members.MemberDetailsScreen
 import com.sonatoni.jubosangha.feature.members.MembersScreen
+import com.sonatoni.jubosangha.feature.membership.MembershipScreen
 import com.sonatoni.jubosangha.feature.more.MoreScreen
 import com.sonatoni.jubosangha.feature.notices.NoticesScreen
 import com.sonatoni.jubosangha.feature.notifications.NotificationsScreen
@@ -67,110 +73,125 @@ data class BottomItem(
     val icon: ImageVector
 )
 
+private fun iconForDestination(route: String): ImageVector = when (route) {
+    Routes.HOME -> Icons.Outlined.Home
+    Routes.NOTICES -> Icons.Outlined.Campaign
+    Routes.ACTIVITIES -> Icons.Outlined.CalendarMonth
+    Routes.MEMBERSHIP -> Icons.Outlined.Badge
+    Routes.PROFILE -> Icons.Outlined.Person
+    else -> Icons.Outlined.Home
+}
+
+private fun NavHostController.navigateToRootTab(route: String) {
+    navigate(route) {
+        popUpTo(graph.findStartDestination().id) {
+            saveState = true
+        }
+        launchSingleTop = true
+        restoreState = true
+    }
+}
+
 @Composable
 fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
     val nav = rememberNavController()
     val state by homeViewModel.uiState.collectAsState()
     val isBn = state.language.code == "bn"
 
-    val items = listOf(
-        BottomItem(Routes.HOME, "হোম", "Home", Icons.Outlined.Home),
-        BottomItem(Routes.MEMBERS, "সদস্য", "Members", Icons.Outlined.People),
+    val items = memberBottomDestinations.map { destination ->
         BottomItem(
-            Routes.FINANCE,
-            "হিসাব",
-            "Finance",
-            Icons.Outlined.AccountBalanceWallet
-        ),
-        BottomItem(Routes.MORE, "আরও", "More", Icons.Outlined.GridView)
-    )
+            route = destination.route,
+            labelBn = destination.labelBn,
+            labelEn = destination.labelEn,
+            icon = iconForDestination(destination.route)
+        )
+    }
 
     val backStack by nav.currentBackStackEntryAsState()
     val current = backStack?.destination?.route
+    val showBottomBar = shouldShowBottomBar(current)
+    val selectedTab = activeRootTabForRoute(current)
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(horizontal = 12.dp, vertical = 8.dp),
-                shape = RoundedCornerShape(26.dp),
-                color = MaterialTheme.colorScheme.surface,
-                contentColor = MaterialTheme.colorScheme.onSurface,
-                shadowElevation = 12.dp,
-                border = BorderStroke(
-                    1.dp,
-                    MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f)
-                )
-            ) {
-                NavigationBar(
+            if (showBottomBar) {
+                Surface(
                     modifier = Modifier.fillMaxWidth(),
-                    containerColor = Color.Transparent,
+                    color = MaterialTheme.colorScheme.surface,
                     contentColor = MaterialTheme.colorScheme.onSurface,
                     tonalElevation = 0.dp
                 ) {
-                    items.forEach { item ->
-                        val selected =
-                            current == item.route ||
-                                (
-                                    item.route == Routes.FINANCE &&
-                                        current == Routes.INCOME_EXPENSE
-                                )
-
-                        NavigationBarItem(
-                            selected = selected,
-                            onClick = {
-                                nav.navigate(item.route) {
-                                    popUpTo(
-                                        nav.graph.findStartDestination().id
-                                    ) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
-                            },
-                            icon = {
-                                Icon(
-                                    imageVector = item.icon,
-                                    contentDescription = item.labelEn
-                                )
-                            },
-                            label = {
-                                Text(
-                                    text = if (isBn) item.labelBn else item.labelEn,
-                                    style = MaterialTheme.typography.labelMedium
-                                )
-                            },
-                            alwaysShowLabel = true,
-                            colors = NavigationBarItemDefaults.colors(
-                                selectedIconColor =
-                                    MaterialTheme.colorScheme.primary,
-                                selectedTextColor =
-                                    MaterialTheme.colorScheme.primary,
-                                unselectedIconColor =
-                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                unselectedTextColor =
-                                    MaterialTheme.colorScheme.onSurfaceVariant,
-                                indicatorColor =
-                                    MaterialTheme.colorScheme.primary.copy(
-                                        alpha = 0.13f
-                                    )
-                            )
+                    Column(modifier = Modifier.fillMaxWidth()) {
+                        HorizontalDivider(
+                            thickness = 1.dp,
+                            color = MaterialTheme.colorScheme.outline
                         )
+                        NavigationBar(
+                            modifier = Modifier.fillMaxWidth(),
+                            containerColor = MaterialTheme.colorScheme.surface,
+                            contentColor = MaterialTheme.colorScheme.onSurface,
+                            tonalElevation = 0.dp,
+                            windowInsets = NavigationBarDefaults.windowInsets
+                        ) {
+                            items.forEach { item ->
+                                val selected = selectedTab == item.route
+                                val label = if (isBn) item.labelBn else item.labelEn
+
+                                NavigationBarItem(
+                                    selected = selected,
+                                    onClick = { nav.navigateToRootTab(item.route) },
+                                    icon = {
+                                        Icon(
+                                            imageVector = item.icon,
+                                            contentDescription = label
+                                        )
+                                    },
+                                    label = {
+                                        Text(
+                                            text = label,
+                                            style = MaterialTheme.typography.labelMedium,
+                                            maxLines = 1,
+                                            softWrap = false,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    },
+                                    alwaysShowLabel = true,
+                                    colors = NavigationBarItemDefaults.colors(
+                                        selectedIconColor = MaterialTheme.colorScheme.primary,
+                                        selectedTextColor = MaterialTheme.colorScheme.primary,
+                                        unselectedIconColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        unselectedTextColor = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        indicatorColor = MaterialTheme.colorScheme.primaryContainer
+                                    )
+                                )
+                            }
+                        }
                     }
                 }
             }
         }
     ) { padding ->
-
         NavHost(
             navController = nav,
             startDestination = Routes.HOME,
-            modifier = Modifier.padding(padding)
+            modifier = Modifier
+                .padding(padding)
+                .consumeWindowInsets(padding),
+            enterTransition = {
+                fadeIn(animationSpec = tween(BrandMotion.ENTER_DURATION_MS))
+            },
+            exitTransition = {
+                fadeOut(animationSpec = tween(BrandMotion.EXIT_DURATION_MS))
+            },
+            popEnterTransition = {
+                fadeIn(animationSpec = tween(BrandMotion.ENTER_DURATION_MS))
+            },
+            popExitTransition = {
+                fadeOut(animationSpec = tween(BrandMotion.EXIT_DURATION_MS))
+            }
         ) {
-
+            // --- Five primary Public + Member root destinations ---
             composable(Routes.HOME) {
                 HomeScreen(
                     state = state,
@@ -180,13 +201,13 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                         nav.navigate(Routes.NOTIFICATIONS)
                     },
                     onOpenProfile = {
-                        nav.navigate(Routes.PROFILE)
+                        nav.navigateToRootTab(Routes.PROFILE)
                     },
                     onOpenMembers = {
                         nav.navigate(Routes.MEMBERS)
                     },
                     onOpenNotices = {
-                        nav.navigate(Routes.NOTICES)
+                        nav.navigateToRootTab(Routes.NOTICES)
                     },
                     onOpenEvents = {
                         nav.navigate(Routes.EVENTS)
@@ -200,8 +221,8 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                     onOpenGallery = {
                         nav.navigate(Routes.GALLERY)
                     },
-                    onOpenApplications = {
-                        nav.navigate(Routes.APPLICATION_APPROVAL)
+                    onOpenMembership = {
+                        nav.navigateToRootTab(Routes.MEMBERSHIP)
                     },
                     onOpenPublicProfile = {
                         nav.navigate(Routes.PUBLIC_PROFILE)
@@ -209,6 +230,49 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                 )
             }
 
+            composable(Routes.NOTICES) {
+                NoticesScreen(
+                    isBn = isBn,
+                    onBack = null
+                )
+            }
+
+            composable(Routes.ACTIVITIES) {
+                ActivitiesScreen(
+                    isBn = isBn,
+                    onOpenEvents = { nav.navigate(Routes.EVENTS) },
+                    onOpenMeetings = { nav.navigate(Routes.MEETINGS) },
+                    onOpenGallery = { nav.navigate(Routes.GALLERY) }
+                )
+            }
+
+            composable(Routes.MEMBERSHIP) {
+                MembershipScreen(
+                    isBn = isBn,
+                    onOpenApplication = { nav.navigate(Routes.MEMBERSHIP_APPLICATION) },
+                    onOpenMembers = { nav.navigate(Routes.MEMBERS) },
+                    onOpenCommittee = { nav.navigate(Routes.COMMITTEE) },
+                    onOpenPublicProfile = { nav.navigate(Routes.PUBLIC_PROFILE) }
+                )
+            }
+
+            composable(Routes.PROFILE) {
+                ProfileScreen(
+                    isBn = isBn,
+                    onBack = null,
+                    onOpenSettings = { nav.navigate(Routes.SETTINGS) },
+                    onOpenNotifications = { nav.navigate(Routes.NOTIFICATIONS) },
+                    onOpenDonations = { nav.navigate(Routes.DONATIONS) },
+                    onOpenFinance = { nav.navigate(Routes.FINANCE) },
+                    onOpenPublicProfile = { nav.navigate(Routes.PUBLIC_PROFILE) },
+                    onOpenGallery = { nav.navigate(Routes.GALLERY) },
+                    onOpenMore = { nav.navigate(Routes.MORE) },
+                    onOpenMemberLogin = { nav.navigate(Routes.MEMBER_LOGIN) },
+                    onOpenMemberRegister = { nav.navigate(Routes.MEMBER_REGISTER) }
+                )
+            }
+
+            // --- Pushed member-facing sub-screens (bottom navigation hidden) ---
             composable(Routes.MEMBERS) {
                 MembersScreen(
                     isBn,
@@ -228,7 +292,11 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
             }
 
             composable(Routes.MORE) {
-                MoreScreen(isBn, onOpen = { nav.navigate(it) })
+                MoreScreen(
+                    isBn = isBn,
+                    onOpen = { nav.navigate(it) },
+                    onBack = { nav.popBackStack() }
+                )
             }
 
             composable(Routes.PUBLIC_PROFILE) {
@@ -255,19 +323,8 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                 )
             }
 
-            composable(Routes.APPLICATION_APPROVAL) {
-                UnauthorizedAdminScreen(
-                    isBn,
-                    onBack = { nav.popBackStack() }
-                )
-            }
-
             composable(Routes.COMMITTEE) {
                 CommitteeScreen(isBn, onBack = { nav.popBackStack() })
-            }
-
-            composable(Routes.NOTICES) {
-                NoticesScreen(isBn, onBack = { nav.popBackStack() })
             }
 
             composable(Routes.EVENTS) {
@@ -315,14 +372,6 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                 NotificationsScreen(isBn, onBack = { nav.popBackStack() })
             }
 
-            composable(Routes.PROFILE) {
-                ProfileScreen(isBn, onBack = { nav.popBackStack() })
-            }
-
-            composable(Routes.ADMIN) {
-                UnauthorizedAdminScreen(isBn, onBack = { nav.popBackStack() })
-            }
-
             composable(Routes.SETTINGS) {
                 SettingsScreen(
                     isBn,
@@ -350,13 +399,8 @@ fun AppRoot(homeViewModel: HomeViewModel = viewModel()) {
                 )
             }
 
-            composable(Routes.ADMIN_LOGIN) {
-                AdminLoginScreen(
-                    isBn,
-                    onLoginUnavailable = {},
-                    onBack = { nav.popBackStack() }
-                )
-            }
+            // Admin & admission approval destinations are intentionally detached from this
+            // Public + Member NavHost (belong to a separate future Admin application).
         }
     }
 }

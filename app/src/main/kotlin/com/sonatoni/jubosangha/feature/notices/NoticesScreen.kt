@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -28,11 +29,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,62 +44,65 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sonatoni.jubosangha.core.designsystem.BrandTouchTarget
 import com.sonatoni.jubosangha.core.ui.BackendRequiredState
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun NoticesScreen(
     isBn: Boolean,
-    onBack: () -> Unit
+    onBack: (() -> Unit)? = null
 ) {
     var searchQuery by remember { mutableStateOf("") }
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background
-    ) { innerPadding ->
+    Column(modifier = Modifier.fillMaxSize()) {
+        TopAppBar(
+            title = {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(3.dp)
+                ) {
+                    Text(
+                        text = if (isBn) "নোটিশ বোর্ড"
+                        else "Notice Board",
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = if (isBn) "সংগঠনের সকল ঘোষণা"
+                        else "Organization announcements",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            },
+            navigationIcon = {
+                if (onBack != null) {
+                    androidx.compose.material3.IconButton(
+                        onClick = onBack,
+                        modifier = Modifier.size(BrandTouchTarget.minimum)
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
+                            contentDescription = if (isBn) "ফিরে যান" else "Back"
+                        )
+                    }
+                }
+            },
+            windowInsets = WindowInsets(0, 0, 0, 0),
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background
+            )
+        )
 
         androidx.compose.foundation.lazy.LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+                .weight(1f)
+                .fillMaxWidth(),
             contentPadding = PaddingValues(
                 horizontal = 18.dp,
-                vertical = 18.dp
+                vertical = 12.dp
             ),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
-
-            item {
-                TopAppBar(
-                    title = {
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(3.dp)
-                        ) {
-                            Text(
-                                text = if (isBn) "নোটিশ বোর্ড"
-                                else "Notice Board",
-                                fontWeight = FontWeight.Bold
-                            )
-                            Text(
-                                text = if (isBn) "সংগঠনের সকল ঘোষণা"
-                                else "Organization announcements",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    },
-                    navigationIcon = {
-                        androidx.compose.material3.IconButton(
-                            onClick = onBack
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.ArrowBack,
-                                contentDescription = if (isBn) "ফিরে যান" else "Back"
-                            )
-                        }
-                    }
-                )
-            }
 
             item {
                 Card(

@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
+import androidx.compose.material.icons.outlined.Badge
 import androidx.compose.material.icons.outlined.Business
 import androidx.compose.material.icons.outlined.CalendarMonth
 import androidx.compose.material.icons.outlined.Campaign
@@ -33,7 +35,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -42,8 +43,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.sonatoni.jubosangha.R
+import com.sonatoni.jubosangha.core.designsystem.BrandTouchTarget
 import com.sonatoni.jubosangha.core.designsystem.Gold
 import com.sonatoni.jubosangha.core.designsystem.Maroon
 import com.sonatoni.jubosangha.core.designsystem.Saffron
@@ -69,113 +72,118 @@ fun HomeScreen(
     onOpenFinance: () -> Unit,
     onOpenMeetings: () -> Unit,
     onOpenGallery: () -> Unit,
-    onOpenApplications: () -> Unit,
+    onOpenMembership: () -> Unit,
     onOpenPublicProfile: () -> Unit
 ) {
     val isBn = state.language == AppLanguage.BN
     val unavailable = if (isBn) "পাওয়া যায়নি" else "Unavailable"
 
-    Scaffold(
-        containerColor = MaterialTheme.colorScheme.background,
-        topBar = {
-            TopAppBar(
-                title = {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically
+    Column(modifier = Modifier.fillMaxSize()) {
+        TopAppBar(
+            title = {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Image(
+                        painter = painterResource(
+                            id = R.drawable.sonatoni_main_emblem
+                        ),
+                        contentDescription = if (isBn)
+                            "সোনাতনী যুব সংঘের লোগো"
+                        else
+                            "Sonatoni Youth Association Logo",
+                        modifier = Modifier.size(40.dp),
+                        contentScale = ContentScale.Fit
+                    )
+
+                    Spacer(modifier = Modifier.width(10.dp))
+
+                    Column(
+                        verticalArrangement = Arrangement.spacedBy(2.dp)
                     ) {
-                        Image(
-                            painter = painterResource(
-                                id = R.drawable.sonatoni_main_emblem
-                            ),
-                            contentDescription = if (isBn)
-                                "সোনাতনী যুব সংঘের লোগো"
-                            else
-                                "Sonatoni Youth Association Logo",
-                            modifier = Modifier.size(44.dp),
-                            contentScale = ContentScale.Fit
+                        Text(
+                            text = if (isBn) "সোনাতনী যুব সংঘ"
+                            else "Sonatoni Youth Association",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
 
-                        Spacer(modifier = Modifier.width(10.dp))
+                        Text(
+                            text = if (isBn) "সদস্য পোর্টাল"
+                            else "MEMBER PORTAL",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
+            },
+            actions = {
+                IconButton(
+                    onClick = onToggleLanguage,
+                    modifier = Modifier.size(BrandTouchTarget.minimum)
+                ) {
+                    Icon(
+                        Icons.Outlined.Language,
+                        contentDescription = if (isBn) "ভাষা পরিবর্তন" else "Switch language"
+                    )
+                }
 
-                        Column(
-                            verticalArrangement = Arrangement.spacedBy(2.dp)
-                        ) {
-                            Text(
-                                text = if (isBn) "সোনাতনী যুব সংঘ"
-                                else "Sonatoni Youth Association",
-                                style = MaterialTheme.typography.titleMedium,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-
-                            Text(
-                                text = if (isBn) "সদস্য পোর্টাল"
-                                else "MEMBER PORTAL",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
+                IconButton(
+                    onClick = onToggleTheme,
+                    modifier = Modifier.size(BrandTouchTarget.minimum)
+                ) {
+                    Icon(
+                        imageVector = if (state.darkTheme)
+                            Icons.Outlined.LightMode
+                        else
+                            Icons.Outlined.DarkMode,
+                        contentDescription = if (isBn) {
+                            if (state.darkTheme) "লাইট মোড" else "ডার্ক মোড"
+                        } else {
+                            if (state.darkTheme) "Light mode" else "Dark mode"
                         }
-                    }
-                },
-                actions = {
-                    IconButton(
-                        onClick = onToggleLanguage,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Icon(
-                            Icons.Outlined.Language,
-                            contentDescription = "Language"
-                        )
-                    }
+                    )
+                }
 
-                    IconButton(
-                        onClick = onToggleTheme,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Icon(
-                            imageVector = if (state.darkTheme)
-                                Icons.Outlined.LightMode
-                            else
-                                Icons.Outlined.DarkMode,
-                            contentDescription = "Theme"
-                        )
-                    }
+                IconButton(
+                    onClick = onOpenNotifications,
+                    modifier = Modifier.size(BrandTouchTarget.minimum)
+                ) {
+                    Icon(
+                        Icons.Outlined.Notifications,
+                        contentDescription = if (isBn) "নোটিফিকেশন" else "Notifications"
+                    )
+                }
 
-                    IconButton(
-                        onClick = onOpenNotifications,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Icon(
-                            Icons.Outlined.Notifications,
-                            contentDescription = "Notifications"
-                        )
-                    }
-
-                    IconButton(
-                        onClick = onOpenProfile,
-                        modifier = Modifier.size(44.dp)
-                    ) {
-                        Icon(
-                            Icons.Outlined.Person,
-                            contentDescription = "Profile"
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.background
-                )
+                IconButton(
+                    onClick = onOpenProfile,
+                    modifier = Modifier.size(BrandTouchTarget.minimum)
+                ) {
+                    Icon(
+                        Icons.Outlined.Person,
+                        contentDescription = if (isBn) "প্রোফাইল" else "Profile"
+                    )
+                }
+            },
+            windowInsets = WindowInsets(0, 0, 0, 0),
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background
             )
-        }
-    ) { innerPadding ->
+        )
 
         LazyColumn(
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
+                .weight(1f)
+                .fillMaxWidth(),
             contentPadding = PaddingValues(
                 start = 18.dp,
                 end = 18.dp,
                 top = 12.dp,
-                bottom = 30.dp
+                bottom = 24.dp
             ),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
@@ -250,12 +258,12 @@ fun HomeScreen(
                         horizontalArrangement = Arrangement.spacedBy(12.dp)
                     ) {
                         StatisticTile(
-                            label = if (isBn) "অপেক্ষমাণ আবেদন" else "Pending Applications",
-                            icon = Icons.Outlined.Campaign,
+                            label = if (isBn) "সদস্যপদ" else "Membership",
+                            icon = Icons.Outlined.Badge,
                             accent = Saffron,
                             unavailable = unavailable,
                             modifier = Modifier.weight(1f),
-                            onClick = onOpenApplications
+                            onClick = onOpenMembership
                         )
 
                         StatisticTile(

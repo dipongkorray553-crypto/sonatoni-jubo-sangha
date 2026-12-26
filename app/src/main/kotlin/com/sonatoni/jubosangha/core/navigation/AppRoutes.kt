@@ -2,6 +2,8 @@ package com.sonatoni.jubosangha.core.navigation
 
 object Routes {
     const val HOME = "home"
+    const val ACTIVITIES = "activities"
+    const val MEMBERSHIP = "membership"
     const val MEMBERS = "members"
     const val FINANCE = "finance"
     const val MORE = "more"

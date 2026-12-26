@@ -47,7 +47,11 @@ import com.sonatoni.jubosangha.core.ui.ScreenScaffold
 private data class ModuleItem(val titleBn: String, val titleEn: String, val route: String, val icon: ImageVector, val accent: Color)
 
 @Composable
-fun MoreScreen(isBn: Boolean, onOpen: (String) -> Unit) {
+fun MoreScreen(
+    isBn: Boolean,
+    onOpen: (String) -> Unit,
+    onBack: (() -> Unit)? = null
+) {
     val organization = listOf(
         ModuleItem("সদস্য", "Members", Routes.MEMBERS, Icons.Outlined.Groups, Color(0xFF591D2B)),
         ModuleItem("সদস্য আবেদন", "Applications", Routes.MEMBERSHIP_APPLICATION, Icons.Outlined.HowToReg, Color(0xFFB85C27)),
@@ -70,7 +74,7 @@ fun MoreScreen(isBn: Boolean, onOpen: (String) -> Unit) {
         ModuleItem("সেটিংস", "Settings", Routes.SETTINGS, Icons.Outlined.Settings, Color(0xFF376A89))
     )
 
-    ScreenScaffold(title = if (isBn) "সব মডিউল" else "Modules") {
+    ScreenScaffold(title = if (isBn) "সব মডিউল" else "Modules", onBack = onBack) {
         LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item {
                 PremiumHeader(

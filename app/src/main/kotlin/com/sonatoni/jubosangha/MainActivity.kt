@@ -19,7 +19,9 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-            val vm: HomeViewModel = viewModel()
+            val vm: HomeViewModel = viewModel(
+                factory = HomeViewModel.factory(applicationContext)
+            )
             val state by vm.uiState.collectAsState()
             SonatoniJuboSanghaTheme(
                 darkTheme = state.darkTheme,
