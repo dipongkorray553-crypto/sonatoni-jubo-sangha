@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Campaign
@@ -35,9 +36,10 @@ import com.sonatoni.jubosangha.core.designsystem.Maroon
 import com.sonatoni.jubosangha.core.designsystem.Saffron
 import com.sonatoni.jubosangha.core.designsystem.SuccessGreen
 import com.sonatoni.jubosangha.core.ui.ActionChip
-import com.sonatoni.jubosangha.core.ui.BackendRequiredState
 import com.sonatoni.jubosangha.core.ui.HeroBanner
+import com.sonatoni.jubosangha.core.ui.InfoCard
 import com.sonatoni.jubosangha.core.ui.SectionTitle
+import com.sonatoni.jubosangha.core.ui.StatCard
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -57,6 +59,8 @@ fun HomeScreen(
     onOpenPublicProfile: () -> Unit
 ) {
     val isBn = state.language == AppLanguage.BN
+    val unavailable = if (isBn) "তথ্য পাওয়া যাচ্ছে না" else "Data unavailable"
+
     Scaffold(
         topBar = {
             TopAppBar(
@@ -67,10 +71,10 @@ fun HomeScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = onToggleLanguage) { Icon(Icons.Outlined.Language, contentDescription = "Language") }
-                    IconButton(onClick = onToggleTheme) { Icon(if (state.darkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, contentDescription = "Theme") }
-                    IconButton(onClick = onOpenNotifications) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
-                    IconButton(onClick = onOpenProfile) { Icon(Icons.Outlined.Person, contentDescription = "Profile") }
+                    IconButton(onClick = onToggleLanguage, modifier = Modifier.size(48.dp)) { Icon(Icons.Outlined.Language, contentDescription = "Language") }
+                    IconButton(onClick = onToggleTheme, modifier = Modifier.size(48.dp)) { Icon(if (state.darkTheme) Icons.Outlined.LightMode else Icons.Outlined.DarkMode, contentDescription = "Theme") }
+                    IconButton(onClick = onOpenNotifications, modifier = Modifier.size(48.dp)) { Icon(Icons.Outlined.Notifications, contentDescription = "Notifications") }
+                    IconButton(onClick = onOpenProfile, modifier = Modifier.size(48.dp)) { Icon(Icons.Outlined.Person, contentDescription = "Profile") }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
             )
@@ -81,13 +85,30 @@ fun HomeScreen(
                 HeroBanner(
                     title = if (isBn) state.organizationNameBn else state.organizationNameEn,
                     subtitle = if (isBn) state.taglineBn else state.taglineEn,
-                    badge = if (isBn) "ব্যাকএন্ড সংযোগ প্রয়োজন" else "Backend connection required"
+                    badge = if (isBn) "কোনো সার্ভার সংযুক্ত নয়" else "No server connected"
                 )
             }
 
             item {
-                SectionTitle(if (isBn) "দ্রুত সংক্ষেপ" else "At a glance")
-                BackendRequiredState(isBn)
+                SectionTitle(if (isBn) "দ্রুত সংক্ষেপ" else "At a glance", if (isBn) "প্রকৃত ডাটা উৎস সংযুক্ত না হওয়া পর্যন্ত হিসাব দেখানো হচ্ছে না" else "No figures are shown until a real data source is connected")
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    StatCard(if (isBn) "মোট সদস্য" else "Total members", unavailable, Modifier.weight(1f), Maroon, Icons.Outlined.Groups, onOpenMembers)
+                    StatCard(if (isBn) "সক্রিয় সদস্য" else "Active members", unavailable, Modifier.weight(1f), SuccessGreen, Icons.Outlined.VerifiedUser, onOpenMembers)
+                }
+                Spacer(Modifier.height(12.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
+                    StatCard(if (isBn) "অপেক্ষমাণ আবেদন" else "Pending applications", unavailable, Modifier.weight(1f), Saffron, Icons.Outlined.Campaign, onOpenApplications)
+                    StatCard(if (isBn) "মোট অনুদান" else "Total donations", unavailable, Modifier.weight(1f), Gold, Icons.Outlined.AccountBalanceWallet, onOpenFinance)
+                }
+            }
+
+            item {
+                SectionTitle(if (isBn) "আর্থিক সারসংক্ষেপ" else "Financial overview")
+                InfoCard(
+                    if (isBn) "মাসিক আয় / ব্যয় / নিট" else "Monthly income / expense / net",
+                    unavailable,
+                    onClick = onOpenFinance
+                )
             }
 
             item {
@@ -107,17 +128,17 @@ fun HomeScreen(
 
             item {
                 SectionTitle(if (isBn) "আসন্ন ইভেন্ট" else "Upcoming events")
-                BackendRequiredState(isBn)
+                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Events unavailable", unavailable)
             }
 
             item {
                 SectionTitle(if (isBn) "সর্বশেষ নোটিশ" else "Latest notices")
-                BackendRequiredState(isBn)
+                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Notices unavailable", unavailable)
             }
 
             item {
                 SectionTitle(if (isBn) "সাম্প্রতিক কার্যক্রম" else "Recent activities")
-                BackendRequiredState(isBn)
+                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Activities unavailable", unavailable)
             }
 
             item { Spacer(Modifier.height(24.dp)) }

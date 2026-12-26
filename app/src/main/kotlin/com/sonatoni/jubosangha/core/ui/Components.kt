@@ -1,11 +1,11 @@
 package com.sonatoni.jubosangha.core.ui
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,9 +29,6 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
-import androidx.compose.foundation.Image
-import androidx.compose.ui.res.painterResource
-import com.sonatoni.jubosangha.R
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -40,8 +37,11 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.sonatoni.jubosangha.R
+import com.sonatoni.jubosangha.core.designsystem.BrandSpacing
 import com.sonatoni.jubosangha.core.designsystem.Gold
 import com.sonatoni.jubosangha.core.designsystem.Maroon
 import com.sonatoni.jubosangha.core.designsystem.Saffron
@@ -60,7 +60,7 @@ fun ScreenScaffold(
                 title = { Text(title, style = MaterialTheme.typography.titleLarge) },
                 navigationIcon = {
                     if (onBack != null) {
-                        IconButton(onClick = onBack) {
+                        IconButton(onClick = onBack, modifier = Modifier.size(48.dp)) {
                             Icon(Icons.AutoMirrored.Outlined.ArrowBack, contentDescription = "Back")
                         }
                     }
@@ -70,7 +70,7 @@ fun ScreenScaffold(
             )
         }
     ) { padding ->
-        Box(modifier = Modifier.padding(padding).fillMaxSize().padding(horizontal = 16.dp)) {
+        Box(modifier = Modifier.padding(padding).fillMaxSize().padding(horizontal = BrandSpacing.md)) {
             content()
         }
     }
@@ -87,14 +87,14 @@ fun SectionTitle(title: String, subtitle: String? = null) {
 @Composable
 fun StatCard(label: String, value: String, modifier: Modifier = Modifier, accent: Color = Saffron, icon: ImageVector? = null, onClick: (() -> Unit)? = null) {
     Card(
-        modifier = modifier.then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
+        modifier = modifier.then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
+        Column(modifier = Modifier.padding(BrandSpacing.md)) {
             if (icon != null) {
-                Box(modifier = Modifier.size(36.dp).clip(CircleShape).background(accent.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                Box(Modifier.size(36.dp).clip(CircleShape).background(accent.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
                     Icon(icon, contentDescription = null, tint = accent, modifier = Modifier.size(18.dp))
                 }
                 Spacer(Modifier.height(10.dp))
@@ -109,12 +109,12 @@ fun StatCard(label: String, value: String, modifier: Modifier = Modifier, accent
 @Composable
 fun InfoCard(title: String, body: String, modifier: Modifier = Modifier, onClick: (() -> Unit)? = null, trailing: @Composable (() -> Unit)? = null) {
     Card(
-        modifier = modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable { onClick() } else Modifier),
+        modifier = modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier),
         shape = RoundedCornerShape(18.dp),
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
     ) {
-        Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(modifier = Modifier.padding(BrandSpacing.md), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
                 Spacer(Modifier.height(4.dp))
@@ -131,32 +131,28 @@ fun ActionChip(text: String, onClick: () -> Unit, selected: Boolean = false) {
         onClick = onClick,
         shape = RoundedCornerShape(999.dp),
         color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant
+        contentColor = if (selected) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.height(48.dp)
     ) {
-        Text(text, modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp), style = MaterialTheme.typography.labelLarge)
+        Box(Modifier.padding(horizontal = 14.dp), contentAlignment = Alignment.Center) {
+            Text(text, style = MaterialTheme.typography.labelLarge)
+        }
     }
 }
 
 @Composable
 fun HeroBanner(title: String, subtitle: String, badge: String) {
     Card(shape = RoundedCornerShape(28.dp), colors = CardDefaults.cardColors(containerColor = Maroon), modifier = Modifier.fillMaxWidth()) {
-        Box(modifier = Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Maroon, Saffron.copy(alpha = 0.88f)))).padding(22.dp)) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Image(
-                        painter = painterResource(R.drawable.sonatoni_brand_mark_light),
-                        contentDescription = "Sonatoni Youth Association emblem",
-                        modifier = Modifier.size(48.dp)
-                    )
-                    Spacer(Modifier.width(12.dp))
-                    Column {
-                        Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
-                        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFF6E7D8))
+        Box(Modifier.fillMaxWidth().background(Brush.linearGradient(listOf(Maroon, Saffron.copy(alpha = 0.88f)))).padding(22.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.sonatoni_brand_mark_light), contentDescription = "Sonatoni Youth Association emblem", modifier = Modifier.size(56.dp))
+                Spacer(Modifier.width(12.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+                    Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFF6E7D8))
+                    Surface(color = Color.White.copy(alpha = 0.14f), shape = RoundedCornerShape(999.dp)) {
+                        Text(badge, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = Gold, style = MaterialTheme.typography.labelMedium)
                     }
-                }
-                Spacer(Modifier.height(4.dp))
-                Surface(color = Color.White.copy(alpha = 0.14f), shape = RoundedCornerShape(999.dp)) {
-                    Text(badge, modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp), color = Gold, style = MaterialTheme.typography.labelLarge)
                 }
             }
         }
@@ -176,5 +172,5 @@ fun EmptyState(title: String, body: String) {
 
 @Composable
 fun SimpleSearchField(value: String, onValueChange: (String) -> Unit, placeholder: String, modifier: Modifier = Modifier) {
-    OutlinedTextField(value = value, onValueChange = onValueChange, modifier = modifier.fillMaxWidth(), placeholder = { Text(placeholder) }, singleLine = true, shape = RoundedCornerShape(16.dp))
+    OutlinedTextField(value = value, onValueChange = onValueChange, modifier = modifier.fillMaxWidth().height(56.dp), placeholder = { Text(placeholder) }, singleLine = true, shape = RoundedCornerShape(16.dp))
 }
