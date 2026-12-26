@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AccountBalanceWallet
 import androidx.compose.material.icons.outlined.Campaign
@@ -21,6 +20,11 @@ import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.VerifiedUser
+import androidx.compose.material.icons.outlined.CalendarMonth
+import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material.icons.outlined.Groups2
+import androidx.compose.material.icons.outlined.Business
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -36,11 +40,12 @@ import com.sonatoni.jubosangha.core.designsystem.Gold
 import com.sonatoni.jubosangha.core.designsystem.Maroon
 import com.sonatoni.jubosangha.core.designsystem.Saffron
 import com.sonatoni.jubosangha.core.designsystem.SuccessGreen
-import com.sonatoni.jubosangha.core.ui.ActionChip
-import com.sonatoni.jubosangha.core.ui.HeroBanner
-import com.sonatoni.jubosangha.core.ui.InfoCard
-import com.sonatoni.jubosangha.core.ui.SectionTitle
-import com.sonatoni.jubosangha.core.ui.StatCard
+import com.sonatoni.jubosangha.core.ui.OrganizationHero
+import com.sonatoni.jubosangha.core.ui.PremiumEmptyState
+import com.sonatoni.jubosangha.core.ui.PremiumHeader
+import com.sonatoni.jubosangha.core.ui.QuickActionTile
+import com.sonatoni.jubosangha.core.ui.SectionHeader
+import com.sonatoni.jubosangha.core.ui.StatisticTile
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -60,15 +65,15 @@ fun HomeScreen(
     onOpenPublicProfile: () -> Unit
 ) {
     val isBn = state.language == AppLanguage.BN
-    val unavailable = if (isBn) "তথ্য পাওয়া যাচ্ছে না" else "Data unavailable"
+    val unavailable = if (isBn) "পাওয়া যায়নি" else "Unavailable"
 
     Scaffold(
         topBar = {
             TopAppBar(
                 title = {
                     Column {
-                        Text(if (isBn) state.organizationNameBn else state.organizationNameEn, style = MaterialTheme.typography.titleLarge)
-                        Text(if (isBn) "প্রিমিয়াম সংগঠন ড্যাশবোর্ড" else "Premium organization dashboard", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(if (isBn) "সোনাতনী যুব সংঘ" else "Sonatoni Youth Association", style = MaterialTheme.typography.titleMedium)
+                        Text(if (isBn) "সদস্য পোর্টাল" else "Member portal", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 actions = {
@@ -83,63 +88,64 @@ fun HomeScreen(
     ) { padding ->
         LazyColumn(modifier = Modifier.fillMaxSize().padding(padding).padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
             item {
-                HeroBanner(
-                    title = if (isBn) state.organizationNameBn else state.organizationNameEn,
-                    subtitle = if (isBn) state.taglineBn else state.taglineEn,
+                PremiumHeader(
+                    eyebrow = if (isBn) "দৈনিক সংক্ষেপ" else "Daily overview",
+                    title = if (isBn) "আপনাকে শুভেচ্ছা" else "Welcome",
+                    subtitle = if (isBn) "তথ্যগুলো প্রকৃত ডাটা সংযোগের পর এখানে আসবে" else "Live organization information will appear after data connection",
+                    trailing = null
+                )
+            }
+
+            item {
+                OrganizationHero(
+                    titleBn = state.organizationNameBn,
+                    titleEn = state.organizationNameEn,
+                    isBn = isBn,
                     badge = if (isBn) "কোনো সার্ভার সংযুক্ত নয়" else "No server connected"
                 )
             }
 
             item {
-                SectionTitle(if (isBn) "দ্রুত সংক্ষেপ" else "At a glance", if (isBn) "প্রকৃত ডাটা উৎস সংযুক্ত না হওয়া পর্যন্ত হিসাব দেখানো হচ্ছে না" else "No figures are shown until a real data source is connected")
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    StatCard(if (isBn) "মোট সদস্য" else "Total members", unavailable, Modifier.weight(1f), Maroon, Icons.Outlined.Groups, onOpenMembers)
-                    StatCard(if (isBn) "সক্রিয় সদস্য" else "Active members", unavailable, Modifier.weight(1f), SuccessGreen, Icons.Outlined.VerifiedUser, onOpenMembers)
+                SectionHeader(if (isBn) "প্রাতিষ্ঠানিক পরিসংখ্যান" else "Organization statistics", if (isBn) "প্রকৃত ডাটাসেটের পর পরিসংখ্যান" else "Statistics require a verified data source", if (isBn) "লাইভ নয়" else "NOT LIVE")
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    StatisticTile(if (isBn) "মোট সদস্য" else "Total members", Icons.Outlined.Groups, Maroon, unavailable, Modifier.weight(1f), onOpenMembers)
+                    StatisticTile(if (isBn) "সক্রিয় সদস্য" else "Active members", Icons.Outlined.VerifiedUser, SuccessGreen, unavailable, Modifier.weight(1f), onOpenMembers)
                 }
-                Spacer(Modifier.height(12.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(12.dp), modifier = Modifier.fillMaxWidth()) {
-                    StatCard(if (isBn) "অপেক্ষমাণ আবেদন" else "Pending applications", unavailable, Modifier.weight(1f), Saffron, Icons.Outlined.Campaign, onOpenApplications)
-                    StatCard(if (isBn) "মোট অনুদান" else "Total donations", unavailable, Modifier.weight(1f), Gold, Icons.Outlined.AccountBalanceWallet, onOpenFinance)
-                }
-            }
-
-            item {
-                SectionTitle(if (isBn) "আর্থিক সারসংক্ষেপ" else "Financial overview")
-                InfoCard(
-                    if (isBn) "মাসিক আয় / ব্যয় / নিট" else "Monthly income / expense / net",
-                    unavailable,
-                    onClick = onOpenFinance
-                )
-            }
-
-            item {
-                SectionTitle(if (isBn) "দ্রুত অ্যাকশন" else "Quick actions")
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    ActionChip(if (isBn) "সদস্য" else "Members", onOpenMembers)
-                    ActionChip(if (isBn) "নোটিশ" else "Notices", onOpenNotices)
-                    ActionChip(if (isBn) "ইভেন্ট" else "Events", onOpenEvents)
-                }
-                Spacer(Modifier.height(8.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    ActionChip(if (isBn) "সভা" else "Meetings", onOpenMeetings)
-                    ActionChip(if (isBn) "গ্যালারি" else "Gallery", onOpenGallery)
-                    ActionChip(if (isBn) "প্রোফাইল" else "Org profile", onOpenPublicProfile)
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    StatisticTile(if (isBn) "অপেক্ষমাণ আবেদন" else "Pending applications", Icons.Outlined.Campaign, Saffron, unavailable, Modifier.weight(1f), onOpenApplications)
+                    StatisticTile(if (isBn) "মোট অনুদান" else "Total donations", Icons.Outlined.AccountBalanceWallet, Gold, unavailable, Modifier.weight(1f), onOpenFinance)
                 }
             }
 
             item {
-                SectionTitle(if (isBn) "আসন্ন ইভেন্ট" else "Upcoming events")
-                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Events unavailable", unavailable)
+                SectionHeader(if (isBn) "দ্রুত কার্যক্রম" else "Quick actions", if (isBn) "প্রয়োজনীয় সেকশনগুলোয় যাত্রা" else "Navigate to essential areas")
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    QuickActionTile(if (isBn) "সদস্য" else "Members", if (isBn) "তালিকা" else "Directory", Icons.Outlined.Groups2, Maroon, onOpenMembers, Modifier.weight(1f))
+                    QuickActionTile(if (isBn) "নোটিশ" else "Notices", if (isBn) "ঘোষণা" else "Updates", Icons.Outlined.Campaign, Saffron, onOpenNotices, Modifier.weight(1f))
+                    QuickActionTile(if (isBn) "ইভেন্ট" else "Events", if (isBn) "ক্যালেন্ডার" else "Calendar", Icons.Outlined.CalendarMonth, Gold, onOpenEvents, Modifier.weight(1f))
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
+                    QuickActionTile(if (isBn) "সভা" else "Meetings", if (isBn) "সময়সূচি" else "Schedule", Icons.Outlined.Groups, SuccessGreen, onOpenMeetings, Modifier.weight(1f))
+                    QuickActionTile(if (isBn) "গ্যালারি" else "Gallery", if (isBn) "মিডিয়া" else "Media", Icons.Outlined.PhotoLibrary, Saffron, onOpenGallery, Modifier.weight(1f))
+                    QuickActionTile(if (isBn) "প্রোফাইল" else "Profile", if (isBn) "সংগঠন" else "Organization", Icons.Outlined.Business, Maroon, onOpenPublicProfile, Modifier.weight(1f))
+                }
             }
 
             item {
-                SectionTitle(if (isBn) "সর্বশেষ নোটিশ" else "Latest notices")
-                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Notices unavailable", unavailable)
+                SectionHeader(if (isBn) "আর্থিক সারসংক্ষেপ" else "Financial overview", if (isBn) "ব্যাকএন্ড প্রত্যয়িত লেনদেন প্রয়োজন" else "Verified transactions required")
+                QuickActionTile(if (isBn) "আয় • ব্যয় • নিট" else "Income • Expense • Net", unavailable, Icons.Outlined.AccountBalanceWallet, Gold, onOpenFinance, Modifier.fillMaxWidth())
             }
 
             item {
-                SectionTitle(if (isBn) "সাম্প্রতিক কার্যক্রম" else "Recent activities")
-                InfoCard(if (isBn) "তথ্য উপলব্ধ নয়" else "Activities unavailable", unavailable)
+                SectionHeader(if (isBn) "আসন্ন ইভেন্ট" else "Upcoming events")
+                PremiumEmptyState(Icons.Outlined.CalendarMonth, if (isBn) "কোনো ইভেন্ট ডাটা নেই" else "No event data", if (isBn) "প্রকৃত ইভেন্ট ব্যাকএন্ডে পৌঁছালে এখানে দেখাবে।" else "Verified events will appear here after backend connection.")
+            }
+
+            item {
+                SectionHeader(if (isBn) "সর্বশেষ নোটিশ" else "Latest notices")
+                PremiumEmptyState(Icons.Outlined.Info, if (isBn) "কোনো নোটিশ ডাটা নেই" else "No notices available", if (isBn) "প্রকাশিত নোটিশ ডাটাবেসে আসলেই এখানে দেখাবে।" else "Published notices from a real data source will appear here.")
             }
 
             item { Spacer(Modifier.height(24.dp)) }
