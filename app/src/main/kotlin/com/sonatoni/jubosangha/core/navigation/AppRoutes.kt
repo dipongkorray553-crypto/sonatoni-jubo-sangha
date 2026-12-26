@@ -13,6 +13,7 @@ object Routes {
     const val APPLICATION_APPROVAL = "application_approval"
     const val COMMITTEE = "committee"
     const val NOTICES = "notices"
+    const val NOTICE_DETAILS = "notice_details/{id}"
     const val EVENTS = "events"
     const val EVENT_DETAILS = "event_details/{id}"
     const val MEETINGS = "meetings"
@@ -30,5 +31,6 @@ object Routes {
     const val ADMIN_LOGIN = "admin_login"
 
     fun memberDetails(id: String) = "member_details/$id"
+    fun noticeDetails(id: String) = "notice_details/$id"
     fun eventDetails(id: String) = "event_details/$id"
 }

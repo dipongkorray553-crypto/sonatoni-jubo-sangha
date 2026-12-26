@@ -26,65 +26,37 @@ import com.sonatoni.jubosangha.core.ui.MemberSectionListRow
 import com.sonatoni.jubosangha.core.ui.OrnamentalDivider
 import com.sonatoni.jubosangha.core.ui.StatusBannerTone
 
-/**
- * Root member hub unifying Events, Meetings, and Gallery without a nested Scaffold.
- * Full visual redesign of child feeds is scheduled for Phase C5/C6.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ActivitiesScreen(
-    isBn: Boolean,
-    onOpenEvents: () -> Unit,
-    onOpenMeetings: () -> Unit,
-    onOpenGallery: () -> Unit
-) {
+fun ActivitiesScreen(isBn: Boolean, onOpenEvents: () -> Unit, onOpenMeetings: () -> Unit, onOpenGallery: () -> Unit) {
     Column(modifier = Modifier.fillMaxSize()) {
         TopAppBar(
             title = {
                 Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        text = if (isBn) "কার্যক্রম" else "Activities",
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    Text(
-                        text = if (isBn) "ইভেন্ট, সভা ও মিডিয়া" else "Events, meetings and media",
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    Text(if (isBn) "কার্যক্রম" else "Activities", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold)
+                    Text(if (isBn) "ইভেন্ট, সভা ও মিডিয়া" else "Events, meetings and media", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             },
             windowInsets = WindowInsets(0, 0, 0, 0),
-            colors = TopAppBarDefaults.topAppBarColors(
-                containerColor = MaterialTheme.colorScheme.background
-            )
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background)
         )
 
         LazyColumn(
-            modifier = Modifier
-                .weight(1f)
-                .fillMaxWidth(),
-            contentPadding = PaddingValues(
-                horizontal = BrandSpacing.md,
-                vertical = BrandSpacing.sm
-            ),
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = BrandSpacing.md, vertical = BrandSpacing.sm),
             verticalArrangement = Arrangement.spacedBy(BrandSpacing.sm)
         ) {
             item {
                 HonestStatusBanner(
-                    title = if (isBn) "লাইভ সময়সূচি সংযুক্ত নয়" else "Live schedule not connected",
-                    body = if (isBn) {
-                        "প্রকৃত ব্যাকএন্ড সংযুক্ত হলে আসন্ন অনুষ্ঠান, সভার তথ্য ও ছবি এখানে প্রদর্শিত হবে।"
-                    } else {
-                        "Upcoming events, meeting schedules and gallery media will appear here once a backend is connected."
-                    },
+                    title = if (isBn) "কার্যক্রম ডাটা সংযুক্ত নয়" else "Activity data not connected",
+                    body = if (isBn)
+                        "প্রকৃত ইভেন্ট, সভা ও ছবি ব্যাকএন্ড/API সংযোগের পর এখানে দেখা যাবে।"
+                    else
+                        "Verified events, meeting information and gallery media will appear after backend/API connection.",
                     tone = StatusBannerTone.BackendRequired
                 )
             }
-
             item { OrnamentalDivider() }
-
             item {
                 MemberSectionListRow(
                     icon = Icons.Outlined.CalendarMonth,
@@ -93,7 +65,6 @@ fun ActivitiesScreen(
                     onClick = onOpenEvents
                 )
             }
-
             item {
                 MemberSectionListRow(
                     icon = Icons.Outlined.Groups,
@@ -102,12 +73,11 @@ fun ActivitiesScreen(
                     onClick = onOpenMeetings
                 )
             }
-
             item {
                 MemberSectionListRow(
                     icon = Icons.Outlined.PhotoLibrary,
                     title = if (isBn) "গ্যালারি" else "Gallery",
-                    subtitle = if (isBn) "কার্যক্রমের ছবি ও মিডিয়া" else "Photos and activity media",
+                    subtitle = if (isBn) "কার্যক্রমের সত্য ছবি ও মিডিয়া" else "Verified activity photos and media",
                     onClick = onOpenGallery
                 )
             }
